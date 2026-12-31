@@ -1,0 +1,1592 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Sharp total variation bounds at fixed Gaussian affinity and first moments of quadratic polynomials},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\divs}{div}
+
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\arsinh}{arcsinh}
+\newcommand{\N}{\mathcal N}
+\newcommand{\ga}{\gamma}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\av}[1]{\langle #1\rangle_0}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Sharp total variation bounds at fixed Gaussian affinity\\
+and first moments of quadratic polynomials\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 31 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We determine the full range of total variation at each Hellinger affinity $A$ for pairs of Gaussian laws. In every dimension at least two the sharp lower bound is $2\arccos(A)/\pi$. The upper bound is attained in one dimension. As $-\log A$ increases, the maximizer passes from a change of mean to a simultaneous change of mean and variance, and then to a change of variance alone. We identify both transition points and all equality cases. For equal means a maximizing covariance change is isotropic on one subspace. In dimension at least three its rank decreases through all ranks except rank two. In the relative covariance estimate of Devroye, Mehrabian and Reddad the optimal constants are $0.166064\ldots$ and $1$.
+
+The same argument gives the optimal $L^1/L^2$ constants for real Gaussian polynomials of degree at most two. With arbitrary constant term the minimum is $0.549426\ldots$, attained by a uniquely shifted square. With mean zero the range is $[2/\pi,\sqrt{2/\pi}]$ in dimension at least two. We prove dimension-free stability at all three extrema, with optimal asymptotic coefficients. The proofs classify stationary distributions by moments on a single level set. They apply to noncentral gamma sums of arbitrary positive shapes and answer Eriksson's question on the first absolute moment for shapes below one half.
+
+\section{Gaussian distances and quadratic polynomials}
+
+For probability measures $P,Q$ write $p,q$ for their densities with respect to a common dominating measure. We use
+\[
+ A(P,Q)=\int\sqrt{pq},\qquad H^2(P,Q)=1-A(P,Q),\qquad
+ \TV(P,Q)=\tfrac12\int |p-q|.
+\]
+A pair of Gaussian laws has an explicit affinity. For example, for means $m_i$ and positive definite covariance matrices $C_i$, put $C=(C_1+C_2)/2$. Then
+\[
+ A=\frac{(\det C_1\det C_2)^{1/4}}{\sqrt{\det C}}\,
+ \exp\left(-\tfrac18 (m_1-m_2)^{\mathsf T}C^{-1}(m_1-m_2)\right).
+\]
+The elementary bounds in terms of this number are $1-A\le\TV\le\sqrt{1-A^2}$, valid for arbitrary probability measures. In particular, their lower and upper bounds have different orders as $A\to1$. Even for two centered Gaussian laws the optimal test may compare an indefinite quadratic form with a nonzero threshold. We find both extremal errors of this test when only the affinity is prescribed and the means may also vary.
+
+\subsection{The range at fixed affinity}
+
+Write $k=-\log A$ for the Bhattacharyya distance and $\Phi$ for the standard normal distribution function. We describe three pairs of laws. Common invertible affine changes of coordinates, interchange of the laws and independent identical Gaussian coordinates will always be allowed.
+
+The first pair consists of two centered bivariate normals of unit marginal variances and correlations $\pm\sqrt{1-e^{-2k}}$. The second pair consists of the two one-dimensional normals $\N(\pm\sqrt{2k},1)$. For the third, choose $c\ge0$ and the unique $0<z<1$ satisfying
+\begin{equation}\label{cost-real}
+ k=-\tfrac14\log(1-z^2)+\frac{c z^2}{1-z^2}.
+\end{equation}
+Use the pair
+\begin{equation}\label{normal-pair}
+ P_\pm=\N\left(\frac{\sqrt{2c}}{1\mp z},\frac1{1\mp z}\right),
+ \qquad u=\frac{\atanh z}{2z}+\frac{c}{1-z^2}.
+\end{equation}
+Their total variation is the explicit function
+\begin{equation}\label{U-real}
+ U(k,c)=P_-\big([-\sqrt{2u},\sqrt{2u}]\big)
+            -P_+\big([-\sqrt{2u},\sqrt{2u}]\big).
+\end{equation}
+In particular $c=0$ gives a pure change of variance. Put $U(k,\infty)=2\Phi(\sqrt{2k})-1$, the value for the second pair.
+
+\begin{theorem}\label{tv}
+Suppose $0<A=e^{-k}<1$. For Gaussian laws on $\R^n$ with $n\ge2$ the exact range of total variation at this affinity is
+\begin{equation}\label{gaussian-region}
+ \frac{2}{\pi}\arccos A\ \le\ \TV(P,Q)\ \le\ U(k,c_k).
+\end{equation}
+The lower endpoint is attained precisely by the first pair described above. Let
+\[
+ \atanh z_0=3z_0,\quad 0<z_0<1,\qquad
+ k_0=-\tfrac14\log(1-z_0^2)=1.1470549\ldots .
+\]
+The upper endpoint is attained precisely by the following pairs.
+\begin{itemize}
+ \item For $0<k\le1/2$, $c_k=\infty$ and only the means change.
+ \item For $1/2<k<k_0$, the pair is \eqref{normal-pair} with $c=c_k>0$. Together with \eqref{cost-real}, the equation
+ \[
+   2\sqrt{cu}\,\coth(2\sqrt{cu})=1+2c
+ \]
+ determines this parameter uniquely.
+ \item For $k\ge k_0$, $c_k=0$ and only one variance changes.
+\end{itemize}
+In dimension one the upper endpoint stays the same. The minimum is
+$\min\{U(k,0),U(k,\infty)\}$, with equality precisely for the corresponding pair or pairs. These two functions cross once for $k>0$, in $(1/2,k_0)$.
+\end{theorem}
+
+The equality descriptions are subject to the common transformations specified above. If Gaussian laws have different affine supports, they are mutually singular. On a common support one uses its dimension in the theorem. At the remaining affinities $0$ and $1$ total variation equals $1$ and $0$, respectively.
+
+For testing two simple hypotheses with equal priors, the least error probability is $(1-\TV)/2$. Thus \eqref{gaussian-region} gives both sharp bounds from the Bhattacharyya distance. In particular
+\[
+ \TV(P,Q)\ge \frac{2\sqrt2}{\pi}H(P,Q)
+\]
+with the best possible constant, since $\arccos(1-H^2)=2\arcsin(H/\sqrt2)$. Corollary~\ref{linear-tv} proves that the initial slope $2/\sqrt\pi$ of the upper endpoint also gives the optimal global linear bound $\TV\le(2/\sqrt\pi)H$.
+
+\subsection{Pairs with equal means}
+
+If the means are required to agree, the lower endpoint in dimension at least two remains the same, while the maximum can change. Theorem~\ref{central-only} reduces the maximum to an explicit choice of rank $1\le m\le n$. Only a uniform change of variance in $m$ directions is needed. As $k$ increases, each pair of ranks exchanges order exactly once. In dimension $n\ge3$ the optimal rank runs through $n,n-1,\ldots,3,1$, skipping exactly rank two. The ordering in Corollary~\ref{all-ranks} uses a finite set of rational interval checks together with a concavity argument for large ranks.
+
+An alternative parameter for equal means is
+\[
+ s=\|\Sigma_1^{-1/2}\Sigma_2\Sigma_1^{-1/2}-I\|_{\rm HS}
+\]
+for positive definite covariance matrices. Devroye, Mehrabian and Reddad \cite[Theorem~1.1]{DMR} bounded $\TV/\min(1,s)$ between $1/100$ and $3/2$. Barabesi and Pratelli \cite{BP} subsequently studied improvements of these bounds. In Theorem~\ref{optimal-DMR} we determine the precise infimum and supremum,
+\[
+ 2\big[\Phi(\sqrt{2\log2})-\Phi(\sqrt{\log2})\big]=0.16606407\ldots
+ \qquad\text{and}\qquad 1.
+\]
+The infimum is achieved exactly by doubling one variance and leaving the other directions unchanged after whitening. The fixed-affinity theorem first forces a dominant direction in any potential counterexample. The remaining step compares shifted densities in that direction with the variational equation for the covariance constraint.
+
+\subsection{The first absolute moment}
+
+Let $g$ be a standard real Gaussian vector. Write $G_a$ for a gamma variable of shape $a>0$ and rate one, with density $f_a$ and distribution function $F_a$. Define $t_a\in(0,a)$ by
+\begin{equation}\label{tdef}
+  1-2F_a(t_a)=2(a-t_a)t_a f_a(t_a)/a,\qquad
+  m(a)=\frac{\E|G_a-t_a|}{\sqrt{a+(a-t_a)^2}} .
+\end{equation}
+We prove uniqueness below. Write $\ga=\sqrt{2/\pi}$.
+
+\begin{theorem}\label{moments}
+For every real polynomial $P$ of degree at most two in standard independent Gaussian variables,
+\[
+ \E|P|\ \ge\ m(1/2)\|P\|_2,\qquad m(1/2)=0.549426226\ldots .
+\]
+For $P\ne0$ equality holds precisely for multiples of $X^2-2t_{1/2}$ with $X$ a standard Gaussian linear form. Here $2t_{1/2}=0.230261747\ldots$.
+
+If $\E P=0$, then
+\begin{equation}\label{centered}
+ \frac2\pi\|P\|_2\ \le\ \E|P|\ \le\ \ga\|P\|_2 .
+\end{equation}
+For $P\ne0$ lower equality holds precisely for multiples of $XY$ with $X,Y$ independent standard Gaussian linear forms. Upper equality holds precisely for linear forms. With a single input the sharp centered lower constant is $2e^{-1/2}/\sqrt\pi$, attained by the centered square.
+All assertions extend to the $L^2$ closure of the corresponding polynomial spaces on countably many inputs.
+\end{theorem}
+
+For centered polynomials, the connection with Theorem~\ref{tv} can already be seen by tilting the Gaussian density by $\exp(\pm tP)$ and normalizing. As $t\downarrow0$, total variation equals $t\E|P|+o(t)$, while $k=t^2\E P^2/2+o(t^2)$. Thus the endpoints in \eqref{gaussian-region} imply \eqref{centered}. The first assertion of Theorem~\ref{moments} requires a free constant term. At the extremal square its mean and its second moment both change to first order under translation of the threshold.
+
+Theorems~\ref{upper-stability}, \ref{lower-stability} and~\ref{free-stability} give quantitative forms. At the centered minimum let $r$ be the $L^2$ distance, after normalization, from the signed unit products. Uniformly in dimension, for $\|P\|_2=1$,
+\[
+ c r^4\ \le\ \E|P|-2/\pi\ \le\ C r^2\log(e/r).
+\]
+Both rates are sharp. For example $X(Y+t)$ has a fourth-order cost after normalization, whereas $XY+tZ$ with independent $Z$ has cost of order $t^2\log(1/|t|)$. The difference comes from the logarithmic singularity of the product density at zero. We also obtain an exact comparison for Hilbert-space valued polynomials and classify all equality cases.
+
+\subsection{Earlier estimates}
+
+Devroye, Mehrabian and Reddad \cite[Proposition~2.2]{DMR} record the general affinity bounds above. Arbas, Ashtiani and Liaw \cite[Theorem~1.8 of the preprint]{AAL} bound total variation between $1/200$ and $1/\sqrt2$ times the maximum of the whitened mean and covariance errors when $\TV<1/600$. Corollary~\ref{global-aal} gives optimal global constants after truncation and optimal limiting constants as the errors vanish. Jung and Gao \cite{JG} treat the different problem of Gaussian location mixtures. Our prescribed-affinity problem allows the two covariance matrices and the two means to vary simultaneously.
+
+The use of a geometric mean measure and the law of half the log likelihood is related to the convolution representation of Kontorovich \cite[Theorem~1]{Kont}. For a log-concave log-likelihood density, \cite[Theorem~2]{Kao} gives $\TV\ge H$. This case includes the gamma comparison below at shape one. The Gaussian pair attaining the lower bound in \eqref{gaussian-region} has a logarithmic singularity in the log-likelihood density.
+
+For a homogeneous Wiener chaos of any positive order, Galatan \cite[Theorems~1.1 and~5.1]{Gal} proved the sharp upper Gaussian comparison, including a vector form. His Remark~2.1 shows that combining orders one and three can violate it. Theorem~\ref{moments} treats the sum of orders one and two. On the lower side, Melbourne, Roysdon, Tang and Tkocz \cite[Theorem~1]{MRTT} proved $\|X\|_1\ge\|X\|_2/\sqrt2$ for centered log-concave variables. For independent centered gamma variables of common shape $a\ge1/2$, Eriksson \cite[Theorem~1.3]{Erik} gave the sharp first-moment lower bound. His third open question on p.~24 asks for the range $0<a<1/2$. Theorem~\ref{gamma-moments} proves the same formula there, by one analytic argument for arbitrary positive shapes, different shapes within the sum, and arbitrary noncentralities.
+
+\subsection{The common variational argument}
+
+Under the normalized geometric mean of two Gaussian densities the half log likelihood is a quadratic polynomial $Y$. Prescribing the affinity prescribes the two moments $\E e^{\pm Y}$, and total variation is determined by $\E e^{-|Y|}$. The second derivative of $e^{-|x|}$ away from zero is the function itself. The jump in its first derivative leaves a measure at zero. At a stationary point the smooth part cancels against the exponential constraints. What remains is the same family of moments on $Y=0$ that occurs when extremizing $\E|Y|$ at fixed second moment.
+
+For example, suppose $Y=\sum_i\lambda_i(G_{a_i}-a_i)$ is centered, with independent gamma variables and distinct nonzero scales. At stationarity the matrix of second moments of the $G_{a_i}$ on $Y=0$ has rank one. Thus every ratio $G_{a_i}/a_i$ is the same there. A hyperplane can have this property only in two variables or fewer. The argument is related to the analysis of quadratic spherical harmonics in \cite[Lemma~9.3]{Petty}. A nonzero shift of the hyperplane adds a diagonal term to the matrix. The sign of that term and the effect of changing the gamma shape are what distinguish the two bounds in Theorem~\ref{tv}.
+
+\section{Gamma sums and moments on a level set}
+
+\subsection{Noncentral gamma variables}
+
+Write $U_{a,c}$ for a gamma variable of shape $a+J$ and rate one conditional on a Poisson variable $J$ of mean $c\ge0$. All variables in sums are independent unless specified. Its moment generating function is
+\begin{equation}\label{mgf}
+ \E e^{t U_{a,c}}=(1-t)^{-a}\exp\left(\frac{ct}{1-t}\right),\quad t<1 .
+\end{equation}
+Thus equal scales combine by adding both parameters, and $\E U_{a,c}=a+c$, $\Var U_{a,c}=a+2c$. We have $G_a=U_{a,0}$ in law and $(X+v)^2/2$ has the law of $U_{1/2,v^2/2}$ for a standard normal $X$. If $f_{a,c}$ is the density on $(0,\infty)$, then
+\begin{equation}\label{series}
+ f_{a,c}(x)=e^{-x-c}x^{a-1}y_{a,c}(x),\qquad
+ y_{a,c}(x)=\sum_{j\ge0}\frac{(cx)^j}{j!\,\Gamma(a+j)} .
+\end{equation}
+By this series, or by \eqref{mgf},
+\begin{align}
+ x f_{a,c}&=a f_{a+1,c}+c f_{a+2,c}, \label{bias}\\
+ \partial_c f_{a,c}&=f_{a+1,c}-f_{a,c},\qquad
+ \partial_x f_{a+1,c}=f_{a,c}-f_{a+1,c}. \label{pdf-deriv}
+\end{align}
+Increasing $a$ by one amounts to adding an independent exponential of mean one.
+
+\begin{lemma}\label{density}
+For $a>0$ the ratio $R_{a,c}=f_{a+1,c}/f_{a,c}$ is strictly increasing from zero to infinity. The function $y_{a,c}$ is nondecreasing and log-concave. For $c>0$,
+\begin{equation}\label{turan}
+ \frac{R_{a,c}(x)}{x}>\frac{2}{a+\sqrt{a^2+4cx}}\qquad (x>0).
+\end{equation}
+The distribution function $F_{a,c}$ is strictly log-concave on $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+For $c>0$, let $J$ now have probabilities proportional to the terms of $y_{a,c}(x)$. Then $cR_{a,c}=\E J$ and $cx\,\partial_x R_{a,c}=\Var J>0$. As $x$ increases to infinity the mass of every fixed finite set of indices tends to zero. Also
+\[
+ (\log y_{a,c})'=c\,\E\frac1{a+J},\qquad
+ (\log y_{a,c})''=\frac{c}{x}\operatorname{Cov}\big((a+J)^{-1},J\big)<0.
+\]
+Since $y'_{a,c}=c y_{a+1,c}$, this proves
+$f_{a+1,c}^2>f_{a,c}f_{a+2,c}$. In \eqref{bias} it gives $x<aR_{a,c}+c R_{a,c}^2$, proving \eqref{turan}. For $c=0$, $y$ is constant and $R_{a,0}=x/a$.
+
+Finally \eqref{pdf-deriv} telescopes to $F_{a,c}=\sum_{j\ge1} f_{a+j,c}$, since the distribution functions tend to zero as the shape increases to infinity. Each quotient $f_{a+j,c}/f_{a,c}$ is a product of increasing ratios. Thus $F_{a,c}/f_{a,c}$ is strictly increasing, as required.
+\end{proof}
+
+\subsection{A compact family of laws}
+
+For nonzero real $\lambda_i$, $a_i>0$, $c_i\ge0$ put
+\[
+ U_i=U_{a_i,c_i},\qquad A_i=a_i+c_i,\qquad v_i=a_i+2c_i .
+\]
+We allow finite and countable sums of the form
+\begin{equation}\label{Y}
+ Y=b+\sum_i\lambda_i(U_i-A_i)+\sigma Z,\qquad
+ \Var Y=\sum_i v_i\lambda_i^2+\sigma^2<\infty ,
+\end{equation}
+where $Z$ is standard normal and $\sigma\ge0$. The series converges in $L^2$. Its distribution depends continuously on finite sets of parameters at positive shapes. In the affinity problem the normalization is
+\begin{align}
+ &|\lambda_i|<1,\qquad \E e^Y=\E e^{-Y}=e^k,\label{tiltnorm}\\
+ &b=\sum_i\left[a_i(\lambda_i-\atanh\lambda_i)
+                      -\frac{c_i\lambda_i^3}{1-\lambda_i^2}\right],\label{tiltb}\\
+ &k=\frac{\sigma^2}{2}+\sum_i
+ \left[-\frac{a_i}2\log(1-\lambda_i^2)+\frac{c_i\lambda_i^2}{1-\lambda_i^2}\right].
+ \label{tiltk}
+\end{align}
+The last two formulas follow from \eqref{mgf}. Throughout the affinity problem take $a_i\ge a>0$ with $a$ fixed. Then bounded variance bounds the number of scales away from zero, and for each such sum $\sup_i|\lambda_i|<1$. Exponential moments of the partial sums of the centered series are uniformly bounded at some order above one in either direction, by \eqref{mgf} and summability of the variances. This justifies the same identities for infinite sums.
+
+\begin{lemma}\label{compact}
+With $a_i\ge a>0$, the family \eqref{Y} with $\E Y^2=1$ is compact in distribution. The same is true under \eqref{tiltnorm} for fixed $k>0$. In either problem the convergent subsequence can be chosen so that, after ordering the scales by decreasing absolute value and padding by zero scales, each nonvanishing limiting scale retains the limits of its shape and noncentrality. Its remaining variance becomes part of the independent normal summand. First absolute moments converge along this subsequence.
+\end{lemma}
+\begin{proof}
+The two normalizations give bounded variance, say by $M$, with $M=2k$ sufficient in the second. Then $|\lambda_i|\le\sqrt{M/(ai)}$. Extract a subsequence on which the means and variances and each of $\lambda_i,a_i\lambda_i^2,c_i\lambda_i^2$ converge. In the second case $1-\lambda_i^2\ge e^{-2k/a}$, and \eqref{tiltb} bounds the means. From \eqref{mgf}, for $|t\lambda_i|\le1/2$,
+\begin{equation}\label{cfseries}
+ \log\E e^{it\lambda_i(U_i-A_i)}
+  =\sum_{j\ge2}\frac{(it\lambda_i)^j}{j}(a_i+jc_i)
+  =-\frac{t^2}2v_i\lambda_i^2+O(|t|^3v_i|\lambda_i|^3).
+\end{equation}
+Thus the logarithm of the characteristic function of a tail of centered terms, starting after index $N$, differs from its normal approximation of the same variance by $O_{M,a}(|t|^3/\sqrt N)$ for each fixed $t$ and sufficiently large $N$. This also handles each scale tending to zero in a fixed finite head. The limiting variance dominates the sum of variances at nonzero limiting scales. Assign the difference to $\sigma^2$ and use \eqref{cfseries} to identify the limit law. In the second problem a tail contributes $O_{M,a}(N^{-1/2})$ to \eqref{tiltb}, and half its variance up to $O_{M,a}(N^{-1})$ to \eqref{tiltk}. Hence the normalizations pass to the limit. Bounded second moments give uniform integrability of the first absolute moments.
+\end{proof}
+
+\subsection{Densities after exponential shifts}
+
+Assume $Y$ is nonconstant. Group the equal nonzero scales, so different indices now have distinct $\lambda_i$. When a scale occurs several times in a shift, each occurrence uses an independent exponential. For a finite string $I$ of indices write
+\[
+ Y_I=Y+\sum_{j\in I}\lambda_j E_j,\qquad d_I=p_{Y_I}(0),
+\]
+where the $E_j$ have mean one and $p$ denotes a density. Use $d_0=p_Y(0)$ when the density is continuous there. For $I\ne\varnothing$ the density is bounded and continuous, since $Y$ is nonatomic and convolution with one scaled exponential suffices. For any smooth bounded test $h$ with bounded derivative,
+\begin{equation}\label{exp-shift}
+ \E h(Y_{Ii})-\E h(Y_I)=\lambda_i\E h'(Y_{Ii}).
+\end{equation}
+This follows by integrating the exponential density by parts. We shall also use it with Lipschitz $h$, and with $h$ having a jump at zero when the right side is interpreted distributionally. In the latter case one can smooth $h$ first and use continuity of the shifted density.
+
+We will encounter the same relations at every extremum in our two problems. We state their consequences separately. In the following lemma the shapes are bounded below by a positive constant.
+
+\begin{lemma}\label{level}
+Suppose for some $d>0$,
+\begin{equation}\label{dconst}
+ d_i=d\quad\text{for every }i,\qquad
+ d_{ii}=d\quad\text{if }c_i>0,\qquad d_0=d\quad\text{if }\sigma>0.
+\end{equation}
+For distinct $i,j$, $d_{i^r j^s}=d$ whenever $r,s$ are the positive orders covered by \eqref{dconst} for the respective indices. With $\av{\cdot}$ denoting integration on the level $Y=0$ against the joint density divided by the gradient length, we have
+\begin{align}
+ \av{U_i}&=A_i d,\qquad
+ \av{U_i U_j}=A_i A_j d\quad(i\ne j),\label{offdiag}\\
+ \av{U_i^2}&=A_i(A_i-b/\lambda_i)d. \label{diag}
+\end{align}
+If $\sigma>0$, then $\av{Z U_i}=0$. Infinitely many distinct scales force $b=0$.
+\end{lemma}
+\begin{proof}
+The characteristic function of the two additional gamma shifts is
+$(1-it\lambda_i)^{-r}(1-it\lambda_j)^{-s}$. Partial fractions express it as a linear combination of the one-scale factors up to orders $r,s$. The coefficients sum to one by evaluation at $t=0$. Convolution with $Y$ and continuity at zero prove the mixed identity. By \eqref{bias}, multiplying the density of $U_i$ by its coordinate amounts to the combination of shifts with coefficients $a_i,c_i$ and orders one and two. Applying this once or twice to distinct coordinates gives \eqref{offdiag}.
+
+For precision about the level measure, in finitely many variables it is obtained by solving for any one active variable in the positive orthant and dividing by its absolute coefficient. The density of that variable is evaluated at the solution, with value zero outside the orthant. A normal coordinate has no sign constraint. Whenever the integrand contains $U_i$, solve for $U_i$. Its density multiplied by the coordinate extends continuously by zero and is bounded, by \eqref{bias}. Dominated convergence now justifies identifying these level integrals with the shifted densities. The same argument gives finiteness for the diagonal and for the integrals with $|Z| U_i$. In particular it applies even when the density of $Y$ itself is unbounded at zero.
+
+If $\sigma>0$, let $p_r$ be the density after $r$ shifts at index $i$, with $p_0=p_Y$. Exponential convolution gives $p_r+\lambda_i p_r'=p_{r-1}$. For the orders used in \eqref{bias}, $p_r'(0)=0$. In the shifted level integral the factor $Z$ gives $-\sigma p_r'(0)$ by the Gaussian density formula. This proves $\av{Z U_i}=0$. Expanding $\av{Y U_i}=0$ using \eqref{offdiag} yields \eqref{diag}.
+
+In the infinite case choose a fixed finite block of indices with sum of shapes greater than two. Its sum has a bounded continuous density by Fourier inversion, since the modulus of the characteristic function decays at least as the power given by that sum of shapes. Conditioning on the remaining variables defines the level measure using this density. For any fixed finite set of coordinates one may choose a disjoint block. These definitions agree by convolution and Fubini, and yield the same formulas as above. On the variables outside the block the level measure has bounded density with respect to their joint probability law. Hence the centered tail tends to zero also in $L^2$ of the level measure, justifying the passage to the series in the diagonal identity. Moreover $p_Y$ is bounded and continuous, so $d_i=\E p_Y(-\lambda_i E_i)\to d_0$ as $\lambda_i\to0$. This gives $d_0=d$. If $\sigma>0$, then $p_Y'$ is also bounded and continuous. Dividing $d_i-d_0=0$ by $\lambda_i$ and passing to the limit gives $p_Y'(0)=0$, hence $\av{Z}=-\sigma p_Y'(0)=0$. Under either choice of $\sigma$ we can now take limits of the centered sums in $\av{Y}=0$, obtaining $bd=0$.
+\end{proof}
+
+\begin{proposition}\label{rigid}
+Assume \eqref{dconst}.
+\begin{enumerate}
+ \item If $b=0$, then either $Y$ is purely Gaussian, or $\sigma=0$, all $c_i=0$, and after grouping there is one scale or there are two scales with $\lambda_1 a_1+\lambda_2 a_2=0$.
+ \item If $b>0$, at most one scale is positive, and its noncentrality is zero. If in addition $\sigma=0$ and there is at least one scale, put $S=\sum_i\lambda_i A_i$ and $T=S-b$. Then $T\ne0$, the density at zero is continuous, and
+ \begin{equation}\label{total-mass}
+ T d_0=S d .
+ \end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We first show that whenever $b/\lambda_i\ge0$, $c_i=0$. Otherwise put probability weight $U_i/(A_i d)$ on the level measure. Under the resulting probability $\nu$ the mean of $U_i$ is $A_i-b/\lambda_i\le A_i$. The density after one shift is $f_{a_i+1,c_i}$ in this coordinate. Therefore
+\[
+ 1=\frac{d_i}{d}
+   =\E_\nu\frac{A_i R_{a_i,c_i}(U_i)}{U_i}
+   >\E_\nu\frac{2A_i}{a_i+\sqrt{a_i^2+4c_i U_i}}
+   \ge\frac{2A_i}{a_i+\sqrt{a_i^2+4c_i A_i}}=1 .
+\]
+Here the strict inequality uses \eqref{turan}, and the last estimate uses convexity and monotonic decrease. This is a contradiction.
+
+For distinct scales, \eqref{offdiag}--\eqref{diag} give
+\begin{equation}\label{square-level}
+ \av{\left(\frac{U_i}{A_i}-\frac{U_j}{A_j}\right)^2}
+ =-bd\left(\frac1{A_i\lambda_i}+\frac1{A_j\lambda_j}\right).
+\end{equation}
+When $b=0$ and $\sigma>0$, $\av{1}=d$ gives $\av{(U_i-A_i)^2}=0$ for any active index. Solving for $Z$ gives a positive level density on the entire positive orthant of any finite set of gamma coordinates, a contradiction. When $\sigma=0$ all ratios in \eqref{square-level} must agree on the level. For finitely many groups the positive part of the hyperplane passes through $(A_i)_i$, with strictly positive level density there. If it is contained in the line of proportional vectors, there are at most two groups. With two groups the hyperplane must pass through zero as well. Infinitely many groups are impossible for the same reason applied to three coordinates. Indeed the sum of their centered terms has a positive density on a neighborhood of zero, and the remaining centered series has positive probability of lying in each neighborhood of zero. For the latter assertion first make the tail small in $L^2$, then restrict a finite head to a small neighborhood of its means. Conditioning on the remaining series therefore gives a two-dimensional open piece of a plane with positive density for these three coordinates.
+
+If $b>0$, \eqref{square-level} excludes two positive scales and the first argument excludes a positive noncentrality on a positive scale. The number of groups is finite by Lemma~\ref{level}. For $\sigma=0$ we have $Y=\sum_i\lambda_i U_i-T$. If $T=0$, integrating $\sum_i\lambda_i U_i=0$ on the level gives $Sd=0$ by \eqref{offdiag}, contrary to $S=b$. At $T\ne0$ the density is continuous. To see this, each sum of positive multiples of the $U_i$ has a continuous density bounded away from the origin in the sense that it is bounded on every interval $[\epsilon,\infty)$, $\epsilon>0$. For individual terms this follows from \eqref{series}, or by exponential tilting followed by convolution. For a sum use a continuous partition of unity on which at least one summand is bounded below, and solve for that summand. In a difference of two such sums condition on the sum of the opposite sign to $T$. Thus $\av{1}=d_0$ is finite and integrating the level equation gives \eqref{total-mass}.
+\end{proof}
+
+\section{Affinity constraints and the variational equations}\label{sec:tilt}
+
+\subsection{The geometric mean of two laws}
+
+When $A>0$, define the probability measure $M$ with density $\sqrt{pq}/A$. For equivalent $P,Q$, let $Y=\frac12\log(p/q)$ under $M$. Then
+\begin{equation}\label{overlap}
+ \E_M e^{\pm Y}=A^{-1},\qquad
+ 1-\TV(P,Q)=\int\min(p,q)=A \E_M e^{-|Y|}.
+\end{equation}
+For a Gaussian pair on a common support, $M$ is Gaussian. Use affine coordinates in which $M$ is standard normal. In these coordinates
+\[
+ Y=\tfrac12 g^{\mathsf T}Dg+\ell^{\mathsf T}g-t
+\]
+for some real symmetric $D$, vector $\ell$ and constant $t$, with $I\pm D$ positive definite. Conversely every such quadratic with $\E e^Y=\E e^{-Y}$ defines a Gaussian pair by the two tilts. Diagonalizing $D$ and completing the squares gives \eqref{Y} with each original shape $1/2$. The normal term comes from the projection of $\ell$ on the null space of $D$.
+
+We work more generally with \eqref{tiltnorm} and all shapes at least $a>0$. Given such a $Y$, the measures with densities $e^{\pm Y-k}$ relative to the underlying probability have affinity $e^{-k}$ and total variation $1-e^{-k} L$, where
+\[
+ h(x)=e^{-|x|},\qquad L=\E h(Y).
+\]
+The following theorem will be proved in Sections~\ref{sec:smallTV}--\ref{sec:largeTV}. Let $I_x(a,a)$ denote the distribution function of a beta variable with parameters $a,a$.
+
+\begin{theorem}\label{gamma-region}
+Fix $k>0$ and $a>0$. Among all \eqref{Y} satisfying \eqref{tiltnorm} with $a_i\ge a$, the minimum of $1-e^{-k}L$ equals
+\begin{equation}\label{beta-bound}
+ 1-2 I_{(1-z)/2}(a,a),\qquad z=\sqrt{1-e^{-k/a}}.
+\end{equation}
+It occurs precisely at $Y=z(G_a-G_a')$ with independent gamma variables, up to sign and relabeling.
+
+For the maximum, put
+\begin{align}
+ k&=-\tfrac a2\log(1-z^2)+\frac{c z^2}{1-z^2},\qquad
+ u=\frac{a\atanh z}{z}+\frac{c}{1-z^2}, \label{one-params}\\
+ U_a(k,c)&=F_{a,c/(1+z)}((1+z)u)-F_{a,c/(1-z)}((1-z)u)
+ \quad(c\ge0),\label{gamma-pair}\\
+ U_a(k,\infty)&=2\Phi(\sqrt{2k})-1 .\notag
+\end{align}
+Write $k_a=-\tfrac a2\log(1-z_a^2)$, with $\atanh z_a=(1+1/a)z_a$ and $0<z_a<1$. Then the maximum is $U_a(k,c)$, where
+\begin{enumerate}
+ \item $c=\infty$ for $0<k\le1/2$,
+ \item $c$ is the unique positive solution of $R_{a+1,c}(u)=1$ with \eqref{one-params} for $1/2<k<k_a$,
+ \item $c=0$ for $k\ge k_a$.
+\end{enumerate}
+The unique maximizing form up to sign and relabeling is $Y=z(U_{a,c}-u)$ for finite $c$, and $Y=\sqrt{2k}Z$ for $c=\infty$.
+\end{theorem}
+
+The formulas describe the parameters of every extremizer. The class in this theorem permits the number of summands and their shapes to vary. For fixed lists of shapes one needs the stated active shapes to realize equality. At $a=1$ the lower endpoint in \eqref{beta-bound} is $\sqrt{1-e^{-k}}$, which gives $\TV\ge H$.
+
+\subsection{First variations}
+
+The extrema in Theorem~\ref{gamma-region} exist by Lemma~\ref{compact}. We write $L_I=\E h(Y_I)$, $B_I=\E h'(Y_I)$ and $B=\E h'(Y)$. The derivatives in the next identities incorporate the adjustment of the constant term in \eqref{tiltb}. For a single varied gamma variable of parameters $\lambda,\alpha,c$ its contribution to $Y$ is
+\[
+ \lambda U_{\alpha,c}-\alpha\atanh\lambda-\frac{c\lambda}{1-\lambda^2}.
+\]
+For brevity write $r_i=1-\lambda_i^2$.
+
+\begin{lemma}\label{tilt-var}
+At every extremum of $L$ subject to \eqref{tiltnorm}, the relations \eqref{dconst} hold. If $\sigma>0$, then $b=0$. For $\sigma=0$ at any point where $p_Y$ is continuous at zero, a maximum of $L$ requires $d_0\ge d$, and a minimum requires $d_0\le d$.
+\end{lemma}
+\begin{proof}
+Since $h''=h-2\delta_0$, two uses of \eqref{exp-shift} give
+\[
+ L_i-L=\lambda_i B_i,\qquad B_i-B=\lambda_i(L_i-2d_i),
+ \qquad r_i B_i=B+\lambda_i(L-2d_i).
+\]
+Using \eqref{bias} and \eqref{pdf-deriv} for differentiation of a single term yields
+\begin{align}
+ \partial_{c_i}L&=(L-2d_i)\partial_{c_i} k,\qquad
+      \partial_{c_i} k=\lambda_i^2/r_i,\label{cgradient}\\
+ \partial_{\lambda_i}L&=(L-2d_i)\partial_{\lambda_i} k
+      -\frac{2c_i\lambda_i}{r_i}(d_{ii}-d_i), \label{lgradient}\\
+ \partial_{\lambda_i} k&=a_i\lambda_i/r_i+2c_i\lambda_i/r_i^2 .\notag
+\end{align}
+Indeed the intensity derivative before the constant correction is $L_i-L$, and the scale derivative is $a_i B_i+c_i B_{ii}$. Substitute
+\[
+ B_{ii}=\frac{B_i+\lambda_i(L_i-2d_{ii})}{r_i}
+\]
+and subtract $(a_i/r_i+c_i(1+\lambda_i^2)/r_i^2)B$ for the scale correction. The derivatives use only the Poisson series and dominated convergence for a Lipschitz test at a nonatomic law. For $\sigma>0$, Gaussian convolution gives $\partial_{\sigma^2}L=(L-2d_0)/2$, while $\partial_{\sigma^2}k=1/2$.
+
+Choose one nonzero scale, or the positive normal variance, to adjust the cost. Its derivative of $k$ is nonzero. Comparing all finite parameter variations gives a common multiplier $L-2d$. A central term has $d_i=d$ by \eqref{lgradient}. For a noncentral term use \eqref{cgradient} first and then \eqref{lgradient}. A positive normal variance gives $d_0=d$. The active shifted densities are positive since zero lies in the interior of the support of $Y$, by $\E\sinh Y=0$ and nonconstancy. More explicitly the active laws have positive density on the interiors of their intervals of support, and the shifted density integrates a positive exponential density over a set of positive probability on the appropriate side. At zero normal variance and a continuous density the right derivative in the variance is still $(L-2d_0)/2$, by integrating the heat equation from zero. Adjusting an active scale to hold $k$ fixed gives right derivative $d-d_0$. For this calculation one can first add the variance and then adjust the scale, since the scale derivative is continuous in these variations.
+
+It remains to consider $\sigma>0$. Add an independent term $tG_a-a\atanh t$ and replace $\sigma^2$ by $\sigma^2+a\log(1-t^2)$, which keeps $k$ fixed. Gaussian smoothing permits Taylor expansion in the added translation and variance. The coefficient of $t$ vanishes and the order-two terms cancel. The change in $L$ is
+\[
+ \frac{at^3}{3}\E[h'''(Y)-h'(Y)]+O(t^4)
+   =\frac{2at^3}{3}p_Y'(0)+O(t^4).
+\]
+Here the centered third moment of $G_a$ is $2a$. The variance derivative of the convolution is half the second spatial derivative, and all required derivatives are bounded with the variance bounded below. Both signs of $t$ are admissible, so $p_Y'(0)=0$. Hence $\av{Z}=-\sigma p_Y'(0)=0$. Using $\av{1}=d$ and \eqref{offdiag} in $\av{Y}=0$ yields $b=0$.
+\end{proof}
+
+\subsection{Changing a shape}
+
+For a new shift of scale $w$ write $d_w$ for the density at zero of $Y+wE$, where $E$ is an independent exponential of mean one. In expressions with two scales $d_{z,w}$ denotes the density after both shifts. This notation applies also when $w$ equals an existing scale.
+
+\begin{lemma}\label{shape-var}
+At a stationary scale $z>0$ of a term with shape $\alpha$, suppose either $c=0$ or the intensity is stationary as well. Vary $\alpha$, adjusting $z$ to preserve $k$, and keep all other parameters fixed. Then
+\begin{equation}\label{shape-gradient}
+ \left.\frac{dL}{d\alpha}\right|_k=
+ 2\int_0^z (d_z-d_w)\frac{w}{1-w^2}\,dw .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At fixed $z$, increasing $\alpha$ by $\eps$ adds the independent term $zG_\eps-\eps\atanh z$. The gamma integral at $\eps=0$ gives
+\begin{align*}
+ \partial_\alpha L
+ &=\int_0^\infty\E[h(Y+x)-h(Y)]e^{-x/z}\frac{dx}{x}
+       -(\atanh z) B\\
+ &=\int_0^z\big(\E h(Y+wE)-L\big)\frac{dw}{w}-(\atanh z)B\\
+ &=\int_0^z(L-2d_w)\frac{w\,dw}{1-w^2}.
+\end{align*}
+In the first step $\eps\Gamma(\eps)\to1$, and the Lipschitz bound controls the origin. The second uses $\int_0^z w^{-2}e^{-x/w}\,dw=e^{-x/z}/x$. The last uses \eqref{exp-shift} as in Lemma~\ref{tilt-var}. These derivatives also hold from the left at positive shape, by differentiating \eqref{series} or by continuity of the right derivative, using $d_w\le 1/w$ and continuity for $w>0$. Since $\partial_\alpha k=-\tfrac12\log(1-z^2)$ and the scale derivative has multiplier $L-2d_z$, subtraction gives \eqref{shape-gradient}.
+\end{proof}
+
+\section{The minimum of total variation}\label{sec:smallTV}
+
+We maximize $L$ at fixed $k$. The sign change $Y\mapsto-Y$ preserves the problem. We show that every maximizer is centered under the geometric mean measure.
+
+\begin{proposition}\label{small-center}
+At a maximum of $L$ under the hypotheses of Theorem~\ref{gamma-region}, $b=0$.
+\end{proposition}
+\begin{proof}
+Suppose $b>0$. Lemmas~\ref{level} and~\ref{tilt-var} give finitely many scales and $\sigma=0$. By Proposition~\ref{rigid}, $T(d_0-d)=bd$ and $d_0\ge d$, so $T>0$. There is a unique positive scale, and it is central. Write
+\[
+ Y=zP-W,\qquad P\sim G_\alpha,\quad W=T+\sum_j z_j U_j,\qquad z,z_j>0.
+\]
+Here $-z_j$ are the negative scales. We first show that $\alpha=a$.
+
+Put $s=W/z$. Weight the remaining coordinates by $f_{\alpha+1}(s)/(z d_z)$ to obtain a probability $\nu$. The mean of $s$ under $\nu$ is $\alpha-b/z<\alpha$, by the diagonal identity \eqref{diag} and $s f_\alpha(s)=\alpha f_{\alpha+1}(s)$. For $0<w<z$ put $q=w/z$. Convolution with the extra exponential gives
+\[
+ \frac{d_{z,w}}{d_z}=\E_\nu g_q(s),\qquad
+ g_q(s)=\frac1q\int_0^s e^{-(1/q-1)x}(1-x/s)^\alpha\,dx .
+\]
+Integration by parts gives
+\[
+ g_q(s)=\frac{1-\alpha\int_0^1 (1-v)^{\alpha-1}e^{-(1/q-1)sv}\,dv}{1-q}.
+\]
+It is increasing and concave. At $s=\alpha$ use $(1-x/\alpha)^\alpha\le e^{-x}$ in the first integral to get $g_q(\alpha)<1$. Hence $d_{z,w}<d_z$. Partial fractions give
+\begin{equation}\label{partial}
+ d_{z,w}=\frac{z d_z-w d_w}{z-w},
+\end{equation}
+so $d_w>d_z$ throughout $(0,z)$. The derivative in \eqref{shape-gradient} is strictly negative. If $\alpha>a$, decreasing the shape slightly would increase $L$.
+
+With $\alpha=a$, $S=T+b>0$ gives $\sum_j A_j z_j<az$. For every integer $m\ge1$,
+\[
+ \sum_j\big(a_j+(2m+1)c_j\big)z_j^{2m+1}
+ \le a\sum_j(A_j z_j/a)^{2m+1}<a z^{2m+1}.
+\]
+The first inequality follows from $a_j\ge a$ and the binomial formula. Expanding $\atanh$ and the geometric series in \eqref{tiltb}, these inequalities give $b<0$. This contradiction proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of the minimum in Theorem~\ref{gamma-region}]
+Use Proposition~\ref{rigid} with $b=0$. A single nonzero central scale is impossible by \eqref{tiltb}. In the two-scale case both
+\[
+ a_1\lambda_1+a_2\lambda_2=0,\qquad
+ a_1\atanh\lambda_1+a_2\atanh\lambda_2=0
+\]
+hold. Since $(\atanh z)/z$ increases strictly on $(0,1)$, the scales are opposite and the shapes equal, say $\alpha\ge a$. Their characteristic function at fixed $k$ is
+\[
+ \phi_\alpha(t)=\big(1+(1-e^{-k/\alpha})t^2\big)^{-\alpha}.
+\]
+For $t\ne0$ this decreases strictly with $\alpha$ to the normal characteristic function $e^{-kt^2}$. Indeed $v\mapsto\log(1+(1-e^{-v})t^2)$ is strictly concave and vanishes at zero. Since
+\[
+ e^{-|x|}=\frac1\pi\int_{\R}\frac{e^{itx}}{1+t^2}\,dt,
+\]
+the largest $L$ occurs at $\alpha=a$, including comparison with the purely normal candidate.
+
+For $Y=z(G_a-G_a')$ the two tilts change the rates to $1-z,1+z$ and interchange them. The event $Y>0$ is the likelihood test. Under the positive tilt its probability is $\Prob(B>(1-z)/2)$ with $B$ of law $\operatorname{Beta}(a,a)$, by taking the ratio of a rate-one gamma variable to the sum of two. The negative tilt gives the complementary probability. This proves \eqref{beta-bound}, including equality.
+\end{proof}
+
+\section{The maximum of total variation}\label{sec:largeTV}
+
+We now minimize $L$. The two variations that force the scales to have a single magnitude in this problem are the introduction of noncentrality and the addition of an exponential at the largest scale.
+
+\subsection{Reduction to one gamma variable}
+
+Suppose first that $b=0$. Proposition~\ref{rigid} and the preceding comparison show that the only possible minimizer of $L$ in this case is purely normal. Otherwise take $b>0$. As before there are finitely many groups, $\sigma=0$ and $T\ne0$. Now $d_0\le d$. A positive scale would give
+\[
+ A_i^2 d^2=\av{U_i}^2\le d_0\av{U_i^2}<A_i^2 d^2 .
+\]
+All scales are therefore negative. Reverse the sign of $Y$, so from now on
+\[
+ Y=\sum_i z_i U_i-T,\qquad z_i>0,\qquad
+ T=\sum_i\left(a_i\atanh z_i+\frac{c_i z_i}{1-z_i^2}\right)>0 .
+\]
+We keep the notation $d_i,d_{ii}$ for the shifts at these positive scales.
+
+For a single group vary $c_i$, adjusting $z_i$ so its contribution to $k$ stays fixed. By \eqref{cgradient}--\eqref{lgradient},
+\begin{equation}\label{fixed-c}
+ \left.\frac{dL}{dc_i}\right|_k=
+ \frac{2c_i z_i^2}{a_i(1-z_i^2)+2c_i}(d_{ii}-d_i).
+\end{equation}
+Thus at the minimum
+\begin{equation}\label{twoshift}
+ d_{ii}\ge d_i=d
+\end{equation}
+for every group. For a positive intensity this is equality. At $c_i=0$, a negative difference would remain negative for small positive intensity by continuity of the shifted densities and would decrease $L$. This continuity follows by conditioning on all variables except the added exponential, whose density has just one discontinuity, at a point of probability zero.
+
+\begin{lemma}\label{largest}
+Let $z=\max_i z_i$. The density $H$ of $\sum_i z_i U_i+z E$ is log-concave, where $E$ is an independent exponential of mean one.
+\end{lemma}
+\begin{proof}
+Multiply the density by $e^{x/z}$. For the group of largest scale, of shape $\alpha$ and intensity $c$, the additional exponential raises the shape by one. Its tilted contribution is proportional to
+\[
+ K(x)=\one_{\{x>0\}} x^\alpha y_{\alpha+1,c}(x/z),
+\]
+an increasing log-concave function on its positive support by Lemma~\ref{density}. Every remaining variable is tilted by $\theta=z_i/z<1$ in its own unit-scale coordinate. By \eqref{mgf} this tilt has a finite integral and its normalized law is $(1-\theta)^{-1}U_{a_i,c_i/(1-\theta)}$.
+
+Some remaining gamma densities may be unbounded at zero. Represent each tilted and scaled variable as a convex function $g_i(V_i)$ of a negative exponential variable, with density $e^v$ on $v<0$. Indeed, if $F$ is its distribution function, $g_i=(\log F)^{-1}$ is increasing and convex by Lemma~\ref{density}. This gives
+\[
+ e^{x/z}H(x)=C\int_{v_i<0}
+  K\left(x-\sum_{i:z_i<z}g_i(v_i)\right)\exp\left(\sum_i v_i\right)\,dv,
+\]
+where the integral ranges over the smaller scales. The integrand is log-concave in $(x,v)$ on its convex support. Restrict $x$ to any bounded interval to ensure integrability. Pr\'ekopa's marginal theorem \cite{Pre} gives log-concavity of the integral. Removing the exponential factor preserves it.
+\end{proof}
+
+\begin{proposition}\label{one}
+Every minimizer of $L$ with $b\ne0$ consists of a single gamma variable of shape $a$, up to sign and translation by the prescribed constant.
+\end{proposition}
+\begin{proof}
+For the largest scale $z$, $H(T)=d_z=d$. By \eqref{twoshift},
+\[
+ \E H(T-zE)\ge H(T).
+\]
+Log-concavity implies that $H(T-u)-H(T)$ for $u>0$ has at most one change of sign, from positive to negative, and it is negative for $u>T$. For $0<w<z$ the ratio of the exponential densities of means $w$ and $z$ is strictly decreasing. Comparing on either side of the change of sign gives
+\begin{equation}\label{cross}
+ d_{z,w}=\E H(T-wE)>H(T).
+\end{equation}
+If a smaller scale were present, Lemma~\ref{level} would give $d_{z,w}=d$, a contradiction.
+
+For the remaining single group, \eqref{cross} and \eqref{partial} give $d_w<d_z$ for $0<w<z$. The shape derivative \eqref{shape-gradient} is strictly positive. Thus lowering the shape decreases $L$ unless the shape is already $a$.
+\end{proof}
+
+\subsection{The two transitions}
+
+For a single group, $Y=z(U_{a,c}-u)$ with $u$ from \eqref{one-params}. The law of $U_{a,c}$ under the two tilts is $(1\mp z)^{-1}U_{a,c/(1\mp z)}$. The test $U_{a,c}>u$ gives \eqref{gamma-pair}. For each fixed $k>0$, $z=z(k,c)$ decreases continuously to zero as $c\to\infty$. By \eqref{cfseries} and \eqref{tiltb} the limit of $Y$ is the normal law of mean zero and variance $2k$.
+
+For $c>0$, the derivative in \eqref{fixed-c} has the sign of $R_{\nu,c}(u)-1$, where $\nu=a+1$. Let $x_*(c)$ be the unique positive root of $R_{\nu,c}(x)=1$, which exists by Lemma~\ref{density}. Write
+\[
+ D(c)=\nu+c-x_*(c).
+\]
+
+\begin{lemma}\label{root}
+$D$ increases strictly from $0$ to $1/2$ on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+At $c=0$ the ratio is $x/\nu$. For $c>0$ use \eqref{bias} at the root to get $R_{\nu+1,c}(x_*)=(x_*-\nu)/c$. From \eqref{series} and \eqref{pdf-deriv},
+\[
+ \partial_x R_{\nu,c}(x_*)=\frac{1-D}{x_*},\qquad
+ \partial_c R_{\nu,c}(x_*)=-\frac{D}{c}.
+\]
+The first derivative is positive by the variance formula of Lemma~\ref{density}. Implicit differentiation gives
+\begin{equation}\label{Dode}
+ D'=\frac{c-(\nu+2c)D+D^2}{c(1-D)},\qquad
+ D(c)=\frac{c}{\nu+1}+O(c^2)\quad(c\downarrow0).
+\end{equation}
+The expansion follows by using the first two terms of \eqref{series} at the simple root $x=\nu$.
+
+The smaller root $D_0$ of the numerator is determined by
+\[
+ c=\frac{D_0(\nu-D_0)}{1-2D_0},\qquad 0<D_0<1/2 .
+\]
+The right side increases strictly from zero to infinity because $\nu-2D_0+2D_0^2>0$. Near zero $D_0=c/\nu+O(c^2)>D$. At a first contact from below we would have $D'=0<D_0'$, which is impossible. Thus $D<D_0$ and $D'>0$. If the limit were below $1/2$, \eqref{Dode} would bound $D'$ away from zero for large $c$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{gamma-region}]
+At the root $u=x_*(c)$ one has
+\begin{equation}\label{threshold}
+ a\left(\frac{\atanh z}{z}-1\right)+\frac{c z^2}{1-z^2}=1-D(c).
+\end{equation}
+This determines a unique $z_*(c)$ strictly decreasing from $z_a$ to zero. The corresponding cost is
+\begin{equation}\label{kstar}
+ k_*(c)=1-D(c)+a\left[1-\frac{\atanh z_*}{z_*}
+                                  -\tfrac12\log(1-z_*^2)\right].
+\end{equation}
+The bracket has series $\sum_{j\ge1}z_*^{2j}/(2j(2j+1))$. Therefore $k_*(c)$ decreases strictly from $k_a$ to $1/2$. At fixed $c$, $u$ increases with $k$. Consequently the sign in \eqref{fixed-c} is that of $k-k_*(c)$ for $c>0$. This proves each of the three assertions on the unique minimum of $L$, including the endpoint cases, and completes the proof.
+\end{proof}
+
+\section{The Gaussian range and its linear bounds}\label{sec:real}
+
+\begin{proof}[Proof of Theorem~\ref{tv}]
+At $a=1/2$ the beta distribution in \eqref{beta-bound} is the arcsine law. Its value gives $(2/\pi)\arcsin\sqrt{1-e^{-2k}}$. An orthogonal change of variables writes the balanced difference of squares as $zXY$ for independent normals $X,Y$. Under the two tilts the correlations are $\pm z$ and the marginal variances are both $(1-z^2)^{-1}$. A common scaling yields the stated bivariate pair. Equality forces exactly two original nonzero scales since both grouped shapes must be $1/2$.
+
+For the maximum, the half-integer series \eqref{series} gives
+\begin{equation}\label{half-density}
+ f_{3/2,c}(x)=
+ \frac{e^{-(\sqrt x-\sqrt c)^2}-e^{-(\sqrt x+\sqrt c)^2}}{2\sqrt{\pi c}},
+ \qquad
+ R_{3/2,c}(x)=\sqrt{x/c}\coth(2\sqrt{cx})-\frac1{2c}
+\end{equation}
+for $c>0$. The second identity follows by differentiating the first in $c$. This gives the asserted equation. In the one-scale case use $U_{1/2,c}=(X+\sqrt{2c})^2/2$. Under the two tilts $X+\sqrt{2c}$ has the two laws \eqref{normal-pair}. In the pure Gaussian case the tilts of $\sqrt{2k}Z$ give the pair of opposite mean shifts on the corresponding coordinate. Thus all endpoints and equality cases follow in dimension at least two.
+
+All intermediate values are attained. In the coordinates of Section~\ref{sec:tilt}, the level of prescribed $k$ in $(D,\ell)$ has equation
+\[
+ k=-\tfrac14\log\det(I-D^2)+\tfrac12\ell^{\mathsf T}(I-D^2)^{-1}\ell .
+\]
+The constant $t$ is uniquely fixed by equality of the two exponential moments. On each ray in the space of symmetric matrices and vectors, the right side increases continuously from zero to infinity until a singularity of $I-D^2$ or escape to infinity. Its radial derivative is strictly positive away from zero. Thus the level is a continuous radial image of a connected sphere, and total variation is continuous there by \eqref{overlap}.
+
+In dimension one every pair at this affinity is given by the curve $0\le c\le\infty$ of \eqref{normal-pair} and its limiting pair. The sign of \eqref{fixed-c} shows that there is no interior minimum of total variation. It remains to compare the endpoint values $S(k)=U(k,0)$ and $M(k)=U(k,\infty)$. For $k\le1/2$ we have $S<M$ and for $k\ge k_0$ we have $S>M$, by the strict monotonicity in $c$ within those two ranges.
+
+Put $z=\tanh t$, $k=\tfrac12\log\cosh t$, $u=t/(2z)$ in the pure variance case. Both endpoint derivatives equal $2e^{-k}d$ with the corresponding shifted density, by \eqref{lgradient} and the normal variance derivative. Thus
+\[
+ \frac{S'(k)}{M'(k)}
+ =\frac{4\sqrt{ku}\,e^{-u}}{z}
+ =4\sqrt{\frac{\log\cosh t}{t\tanh t}}\,u e^{-u}.
+\]
+For $1/2\le k\le k_0$, $t\ge t_0=\operatorname{arcosh}(e)\in(3/2,5/3)$ and $3/4<u\le3/2$. The expression under the last radical is
+$\int_0^1\tanh(tx)/\tanh t\,dx$, increasing in $t$ because $s/\sinh(2s)$ decreases. Its value exceeds $1/t_0>3/5$. Since $u e^{-u}\ge(3/2)e^{-3/2}$ in this interval, the ratio exceeds $6\sqrt{3/5}\,e^{-3/2}>1$. This proves uniqueness of the crossing, which is at $k=0.7883184\ldots$.
+\end{proof}
+
+\subsection{The sharp linear comparison}
+
+\begin{corollary}\label{linear-tv}
+For Gaussian pairs in arbitrary dimension,
+\[
+ \frac{2\sqrt2}{\pi} H(P,Q)\le\TV(P,Q)\le\frac2{\sqrt\pi}H(P,Q).
+\]
+Both inequalities are strict for distinct laws. Both constants are optimal.
+\end{corollary}
+\begin{proof}
+The lower bound was noted after Theorem~\ref{tv}. Let $U(k)$ be the upper endpoint there. In each open interval of its definition, $U'(k)=2e^{-k}d$ by the first variations. Indeed in the middle interval the derivative with respect to $c$ at fixed $k$ vanishes, and the implicit parameter is smooth by \eqref{Dode} and \eqref{kstar}. It suffices to show
+\begin{equation}\label{linear-d}
+ 4\pi d^2(1-e^{-k})<1.
+\end{equation}
+This compares $U'$ with the derivative of $(2/\sqrt\pi)\sqrt{1-e^{-k}}$. Then integrate across the three continuous pieces. In the first interval $d=(4\pi k)^{-1/2}$ and \eqref{linear-d} follows immediately.
+
+In the remaining intervals $d=f_{3/2,c}(u)/z$. We prove
+\begin{equation}\label{two-est}
+ 2\pi(u+c) f_{3/2,c}(u)^2\le1,\qquad
+ 1-e^{-k}<z^2(u+c)/2.
+\end{equation}
+First, along the middle interval write $u=x_*(c)$ and $p=f_{3/2,c}(u)$. At the root the partial derivatives of the density are $\partial_c f_{3/2,c}=0$ and $u\partial_x f_{3/2,c}=(D-1)p$. Since $u'=uD/[c(1-D)]$, we get $(\log p)'=-D/c$ and
+\[
+ \frac{d}{dc}\log\big((u+c)p^2\big)=\frac{(1-2D)D'}{u+c}>0 .
+\]
+By \eqref{half-density} and $u=c+O(1)$ the product tends to $1/(2\pi)$ at infinity. In the last interval $c=0$, $u\ge3/2$, and $2\pi u f_{3/2,0}(u)^2=8u^2 e^{-2u}\le18e^{-3}<1$.
+
+For the second estimate set $y=z^2$, $B=(\atanh z)/z$, $v=cy/(1-y)$ and $q=e^{-1}$. Thus $k=v-\frac14\log(1-y)$ and $z^2(u+c)/2=yB/4+(1-y/2)v$. In the middle interval,
+\[
+ v=\tfrac32-D-\tfrac12 B\le1,\qquad
+ D<D_0=\frac{c}{3/2+2c-D_0}<\frac{c}{1+2c}.
+\]
+Consequently
+\[
+ v\ge 1-\frac B2+\frac1{2+4c}
+     \ge 1-\frac B2+\frac{y}{4-2y}.
+\]
+The last lower bound holds also when $c=0$ and $B\ge3$. Using $e^{-k}\ge q(2-k)$ and $1-y/2-q>0$ gives
+\begin{align*}
+ \frac{z^2(u+c)}2-1+e^{-k}
+ &\ge \frac{yB}4+(1-y/2-q)v-1+2q+\frac q4\log(1-y)\\
+ &\ge q-\frac y4-\frac{qy}{4-2y}
+       +\frac{y-1+q}{2}B+\frac q4\log(1-y)\\
+ &=\frac{3q-1}2+\left(\frac1{12}-\frac q3\right)y\\
+ &\quad+\sum_{j\ge2}\left(\frac1{4j^2-1}
+      -\frac q{4j(2j+1)}-\frac q{2^{j+1}}\right)y^j.
+\end{align*}
+For $j\ge2$ each coefficient is at least $(1-q/2)/(4j^2-1)-q/2^{j+1}>0$. Indeed $2^{j+1}/(4j^2-1)$ has minimum $16/35$ at $j=3$, which exceeds $q/(1-q/2)$ since $e>43/16$. The first two terms together are at least $(14q-5)/12>0$. This proves \eqref{two-est}, hence \eqref{linear-d}. Sharpness follows by taking $k\downarrow0$ at each endpoint of \eqref{gaussian-region}.
+\end{proof}
+
+\subsection{Gaussian measures in a separable Hilbert space}
+
+The bounds in \eqref{gaussian-region} hold for Gaussian laws on a separable Hilbert space. For $0<A<1$ equality on each side is characterized by the corresponding law of $Y$ under the geometric mean measure in Theorem~\ref{gamma-region} with $a=1/2$.
+
+Indeed, choose a sequence of increasing finite-dimensional projections generating the Borel $\sigma$-field. With respect to $(P+Q)/2$ the projected densities $p_j,q_j$, lifted to the original space, are the conditional expectations of $p,q$ on those coordinates. They converge almost surely and in $L^1$. Thus total variation and affinity converge. For $A>0$ the geometric mean measures converge in total variation by the $L^2$ convergence of the square roots. Where $pq>0$, the half log likelihoods converge almost surely to $Y$, so their laws under the projected geometric means converge weakly to the law of $Y$ under the limiting one. Lemma~\ref{compact} applies verbatim to costs tending to $k$ and identifies this law with a member of the countable class. Formula \eqref{overlap} for the overlap integral is valid on $\{pq>0\}$, which carries the entire overlap, so Theorem~\ref{gamma-region} gives the stated equality criterion.
+
+\subsection{Two different smallest gamma shapes}
+
+A list of available shapes can impose an additional restriction in Theorem~\ref{gamma-region}. We allow zero coefficients and an independent normal term. Suppose the list has at least two entries, with smallest two values $\alpha\le\beta$. This includes a countable list if both values are attained. The upper endpoint still uses only the smallest shape or the normal term, so it is given by that theorem with $a=\alpha$. If $\alpha=\beta$ the theorem gives the lower endpoint as well.
+
+\begin{proposition}\label{fixed}
+For $\alpha<\beta$, the lower endpoint of $1-e^{-k}L$ at fixed $k>0$ is attained precisely by the two smallest shapes, up to ties and sign, with zero intensities and no normal term. More precisely, a unique choice of scales gives the minimizing form
+\begin{align}
+ &Y=\lambda G_\beta-zG_\alpha-T,\qquad
+ T=\beta\atanh\lambda-\alpha\atanh z>0, \label{fixed-pair}\\
+ &1<z/\lambda<\beta/\alpha,\qquad
+ k=-\tfrac\beta2\log(1-\lambda^2)-\tfrac\alpha2\log(1-z^2).\notag
+\end{align}
+The scales are determined by $d_\lambda=d_{-z}$, equivalently by the monotone equation \eqref{fixed-root} below.
+\end{proposition}
+\begin{proof}
+Enlarge the class to all lists of shapes at least $\alpha$ with at most one entry strictly below $\beta$. This condition is preserved under grouping and the compactness argument, since two retained limiting shapes strictly below $\beta$ would already violate the condition along the approximating sequence. The added term in the proof of Lemma~\ref{tilt-var} can use shape $\beta$.
+
+Take a maximum of $L$. If $b=0$, the normal is beaten by the pair of shape $\beta,\beta$. A balanced pair of common shape $A\ge\beta$ also fails to maximize $L$. The argument with $g_q$ in Proposition~\ref{small-center} still applies with $T=b=0$, since $W>0$ almost surely, $\E_\nu s=A$ and $g_q(A)<1$. Thus lowering one shape increases $L$.
+
+Choose signs so that $b>0$. The proof of Proposition~\ref{small-center} gives a single positive central group of shape $A$ and scale $\lambda$, with $T>0$, $d_0>d$, and
+\[
+ Y=\lambda P-T-\sum_j z_j U_j,\qquad P\sim G_A.
+\]
+There must be a negative group since \eqref{tiltb} would otherwise give $b<0$. For $z=\max z_j$ let $H$ be the density of $\sum_j z_j U_j-\lambda P+zE$. Then $H(-T)=d$, and we claim that $H(-T-u)<d$ for all $u>0$. For $A\le1$ condition on $\sum_j z_j U_j+zE$ and use strict decrease of $f_A$ on the positive half-line. For $A>1$ the function $H$ is log-concave by Lemma~\ref{largest} and convolution with the reflected scaled gamma density. Moreover $H'(-T)=(d_0-d)/z>0$ by the exponential convolution identity. This proves the claim.
+
+For every $w>0$ we obtain $d_{-z,-w}<d$. Thus no other negative group is possible, and by \eqref{dconst} the group at $-z$ is central. Partial fractions give $d_{-w}>d_{-z}$ for $0<w<z$. Applying \eqref{shape-gradient} after reversing signs shows that the derivative with respect to the negative group shape is strictly negative. For the positive group we already proved the same sign. Both shapes must therefore be minimal under the list constraint, giving $\alpha,\beta$. No grouped variable of either shape can arise from two original coordinates. Since $S=T+b>0$ and $b>0$, \eqref{tiltb} forces $z>\lambda$ by the strict increase of $(\atanh v)/v$. Hence the positive group has shape $\beta$ and $z/\lambda<\beta/\alpha$. This produces \eqref{fixed-pair}, which is admissible for the original list.
+
+To establish uniqueness put $r=z/\lambda$ and $t=(1+r)T/z$. Under the level measure divided by $d_0$, the variable $X_t=(1+r)G_\alpha$ has density proportional to
+\[
+ x^{\alpha-1}(x+t)^{\beta-1} e^{-x},\qquad x>0.
+\]
+Indeed $G_\beta=(T+zG_\alpha)/\lambda$ on the level. Write $m=\E X_t$ and $p=p(t)=\alpha t/m$. The equation $d_\lambda=d_{-z}$ equates the two conditional means divided by their respective shapes, or equivalently $p=\beta/r-\alpha$.
+
+The density of $X_t/t$ is proportional to $v^{\alpha-1}(1+v)^{\beta-1}e^{-tv}$. Thus $(m/t)'=-\Var(X_t)/t^2<0$. The mean $m/t$ tends to infinity at zero. Indeed the untilted measure either has infinite mass, in which case the tilted probabilities escape bounded sets, or has finite mass and infinite first moment. As $t\to\infty$, $X_t$ converges with its first two moments to $G_\alpha$ by dominated convergence. Thus $p$ increases from zero to infinity.
+
+Write $n=\alpha+\beta$, $G=\Var(X_t)/m$ and set
+\[
+ F(p)=\frac{pG}{p+n}=p-\frac{t}{1+r},\qquad
+ r=\frac{\beta}{p+\alpha}.
+\]
+For the second equality integrate the derivative of $x^\alpha(x+t)^\beta e^{-x}$ to obtain $G=n+p-(1+p/\alpha)m$. We have $dt/dp=m/(\alpha G)$. Differentiating $t=(p+n)(p-F)/(p+\alpha)$ yields
+\[
+ (p+n)F'=p+\alpha+1+\frac{\beta(\alpha+F)}{p+\alpha}-\frac pF .
+\]
+Here $0<F<p$ and $F\to1$ at infinity. At any critical point $F<1$ by this equation, and
+\[
+ (p+n)F''=1-\frac{\beta(\alpha+F)}{(p+\alpha)^2}-\frac1F<0 .
+\]
+Every critical point would be a strict maximum below the limit at infinity, requiring a subsequent local minimum. Therefore $F$ is strictly increasing.
+
+For each $1<r<\beta/\alpha$ choose the unique $\lambda,z=r\lambda$ satisfying the cost in \eqref{fixed-pair}. As $r$ increases, $z$ increases and $\lambda$ decreases. With $B_0(v)=(\atanh v)/v-1$, the required equation becomes
+\begin{equation}\label{fixed-root}
+ F(\beta/r-\alpha)=\alpha B_0(z)-(\beta/r)B_0(\lambda).
+\end{equation}
+The left side decreases strictly, and the right side increases strictly. At $r=1$ the latter is negative, and at $r=\beta/\alpha$ it is positive while the left side tends to zero. Thus there is a unique solution. Since $p-F=t/(1+r)>0$, it gives $T>0$.
+\end{proof}
+
+Conditioning on the smaller-shape variable under the two exponential tilts gives the attained value as the integral
+\[
+ \int_0^\infty f_\alpha(x)
+ \left[
+ F_\beta\left(\frac{1+\lambda}{\lambda}
+             \left(T+\frac{zx}{1-z}\right)\right)
+ -F_\beta\left(\frac{1-\lambda}{\lambda}
+             \left(T+\frac{zx}{1+z}\right)\right)
+ \right]dx .
+\]
+
+\subsection{Equal means and central gamma sums}
+
+When both Gaussian laws have the same mean, the normal term and all noncentralities in the half log likelihood vanish. The unrestricted maximum in Theorem~\ref{tv} uses a change of mean throughout $0<k<k_0$. We determine the exact upper endpoint under the extra restriction.
+
+\begin{theorem}\label{central-only}
+Let $P,Q$ be Gaussian laws on $\R^n$ with equal means and $A=e^{-k}\in(0,1)$. Then
+\begin{equation}\label{rank-max}
+ \TV(P,Q)\le\max_{1\le m\le n}U_{m/2}(k,0).
+\end{equation}
+Up to common invertible affine transformations and interchange, equality holds precisely for an isotropic change of variance on a block of a maximizing dimension $m$, with identical independent coordinates elsewhere. For a common support of smaller dimension one may replace $n$ by that dimension.
+
+More generally, in \eqref{tiltnorm} allow $n$ central gamma variables of common shape $a>0$, zero coefficients permitted, and no normal term. The sharp upper endpoint of $1-e^{-k}L$ is $\max_{1\le m\le n} U_{ma}(k,0)$. Equality requires exactly $m$ equal nonzero coefficients for a maximizing $m$.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the gamma assertion, since in the Gaussian case equal means correspond exactly to a central quadratic form plus a constant in the coordinates of Section~\ref{sec:tilt}. Compactness of the cost level gives a minimizer of $L$. The scale derivative in \eqref{lgradient} still yields $d_i=d$ at all its nonzero scales, so Lemma~\ref{level} and Proposition~\ref{rigid} apply. We exclude mixed signs and then unequal positive scales.
+
+\paragraph{Mixed signs.}
+If $b=0$, the only candidate is a balanced pair of equal shape. This pair maximizes $L$ among all lists with this common grouped shape as a lower bound, by Theorem~\ref{gamma-region}. In particular it is beaten for the minimum by the single group obtained by keeping just one of its two blocks and changing its scale at fixed cost.
+
+Otherwise take $b>0$ by reversing signs. A positive scale must be unique after grouping. If one is present, \eqref{diag} and Cauchy--Schwarz force $d_0>d$, hence $T>0$ by \eqref{total-mass}. The proof of Proposition~\ref{fixed} with the density $H$ at $-T$ now excludes a second negative scale. The argument uses only the common shifted densities and the sign of $d_0-d$. Let the two scales be $\lambda,-z$ with grouped shapes $\beta,\alpha$. Since $S=T+b>0$ and $b>0$, we have $1<z/\lambda<\beta/\alpha$ as in that proposition. The uniqueness of the root of \eqref{fixed-root} therefore identifies this pair with the strict maximum of $L$ up to sign for its two fixed shapes. A variation of those two scales decreases $L$, a contradiction. Thus we can assume all active scales are positive.
+
+\paragraph{Two positive scales.}
+Let $z$ be the largest scale. For any smaller active scale $w$ we have $d_{z,w}=d_z=d$. With $H$ as in Lemma~\ref{largest}, this says
+\[
+ \int_0^\infty \big(H(T-u)-H(T)\big)e^{-u/w}\,du=0 .
+\]
+The function in parentheses is negative for $u>T$. By log concavity it can change sign only once, from positive to negative. Comparing two exponential weights as in \eqref{cross} shows that at most one $w$ can satisfy the identity. Suppose then that there are two scales $z,w$ with grouped shapes $p,q$, respectively. Set
+\[
+ r=w/z,\quad P=p+qr,\quad
+ B=\frac{T}{z}-P=\frac{p\atanh z+q\atanh(rz)}z-P>0 .
+\]
+Here $b=-zB$. On the level $zG_p+wG_q=T$, the fraction $X=wG_q/T$ under normalized level measure has density proportional to
+\[
+ x^{q-1}(1-x)^{p-1}e^{-hx},\quad 0<x<1,\qquad
+ h=\frac{1-r}{r}(P+B).
+\]
+The condition $d_w=d_z$ is exactly $\E X=qr/P$ by size biasing. For each $0<r<1$ this mean determines a unique $h=h(r)>0$, since its derivative in $h$ is $-\Var X$ and the mean decreases from $q/(p+q)$ to zero. Define
+\[
+ \beta(r)=\frac{rh(r)}{1-r}-P.
+\]
+Thus a stationary pair has $B=\beta(r)$.
+
+\paragraph{The stationary curve.}
+Integrate the derivative of $x^q(1-x)^p e^{-hx}$ at $h(r)$ to get
+\[
+ \E[X(1-X)]=\frac{pqr}{P(P+\beta)},\qquad
+ \Var X=\frac{pqr\beta}{P^2(P+\beta)}.
+\]
+In particular $\beta>0$. Differentiating the mean gives $h'=-(P+\beta)/(r\beta)$, or
+\begin{equation}\label{stationary-beta}
+ \beta'=\frac{(P+\beta)(\beta-r)}{r\beta(1-r)}-q,\qquad
+ \lim_{r\uparrow1}\beta(r)=1 .
+\end{equation}
+For the limit, the variance at $h=0$ is $pq/[(p+q)^2(p+q+1)]$, so $h/(1-r)\to p+q+1$. The differential equation yields $\beta>r$, since at or below $r$ the derivative would be negative and the limit impossible.
+
+The smaller scale $w$ must occur only once in the original list. Indeed \eqref{diag} gives
+\[
+ \frac{d_{w,w}}d=\frac{q+\beta/r}{q+1}>1.
+\]
+If two of its coordinates are separated to scales $w_1>w_2$ near $w$ at fixed total cost, continuity and \eqref{partial} give
+\[
+ w_1(d_{w_1}-d_{w_2})
+   =(w_1-w_2)(d_{w_1,w_2}-d_{w_2})>0 .
+\]
+By \eqref{lgradient} the derivative of $L$ with respect to the cost transferred from the second coordinate to the first is $-2(d_{w_1}-d_{w_2})<0$. This contradicts minimality. Thus $q=a$ and $p\ge q$.
+
+For $p\ge q$ we claim that $\beta'>1/2$. First $\beta<(1+r)/2$. The right side of \eqref{stationary-beta} is increasing in $\beta$, and at $\beta=(1+r)/2$ it exceeds $1/2$ by
+\[
+ \frac{p-qr^2+(1-r)\beta}{2r\beta}>0 .
+\]
+Reaching this line would contradict the limit at one. Next at any point where $\beta'=1/2$, differentiation of \eqref{stationary-beta} gives
+\[
+ \frac{\beta''}{q+1/2}
+ =\frac{4\beta^2-2\beta r-4\beta+3r-r^2}
+ {2\beta(\beta-r)(1-r)}<0 .
+\]
+The numerator is convex in $\beta$, and its values at $r,(1+r)/2$ are $-r(1-r),-(1-r)^2$. Thus if $\beta'$ ever fell to $1/2$ or below it would remain below $1/2$ thereafter. Integration up to one contradicts $\beta<(1+r)/2$.
+
+\paragraph{Variation at fixed cost.}
+Let $z,w=rz$ now vary with $r$ at fixed $k$. Write $y=z^2$ and $\Xi=p(1-r^2 y)+qr^2(1-y)$. Differentiating the cost and then $B$ gives
+\[
+ z'=-\frac{qrz(1-y)}{\Xi},\qquad
+ w'=\frac{pz(1-r^2y)}{\Xi},\qquad
+ B'=\frac{qr}{\Xi}\big[B(1-y)-py(1-r)\big].
+\]
+At $B=\beta$ this gives $B'\le qr\beta/(p+qr^2)<1/2$ since $\beta<(1+r)/2$ and $qr<p$. Moreover the sign of $dL/dr$ is the sign of $B-\beta$. Indeed the cost of the smaller scale is increasing, so \eqref{lgradient} gives the sign of $d_z-d_w$, which is that of $qr/P-\E X$. The latter increases through zero as $h$ increases through $h(r)$. Thus every stationary pair with these multiplicities is a strict local maximum of $L$. This excludes the last possibility of unequal scales.
+
+A single scale with multiplicity $m$ gives $U_{ma}(k,0)$ by \eqref{gamma-pair}. Each such choice is admissible, proving \eqref{rank-max} and the equality statement.
+\end{proof}
+
+\subsection{Changes of the maximizing rank}
+
+\begin{proposition}\label{rank-switch}
+For every $0<A<B$ the difference $U_A(k,0)-U_B(k,0)$ changes sign exactly once on $(0,\infty)$, from negative to positive. Consequently, as $k$ increases the maximizing ranks in \eqref{rank-max} decrease weakly, even allowing ties. In the Gaussian problem with $n\ge3$, rank two is never optimal.
+\end{proposition}
+\begin{proof}
+Write $D_A=\partial_k U_A(k,0)$, $v=v_A=1-e^{-2k/A}$ and $q=(\atanh\sqrt v)/\sqrt v$. By \eqref{lgradient},
+\[
+ D_A=\frac{2e^{-k}(Aq)^A e^{-Aq}}{\sqrt v\,\Gamma(A+1)},\qquad
+ \partial_k\log D_A=-2+f(v)-h(v)/k ,
+\]
+where
+\[
+ f(v)=\frac{1}{vq}+\frac{1-v}{v}(q-2),\qquad
+ h(v)=-\frac{(1-v)\log(1-v)}{2v}.
+\]
+We show that $f'/h'$ is strictly increasing. Write $1/q=1-\sum_{j\ge1}c_jv^j$ for $|v|<1$, where $q$ has positive real part by its integral $\int_0^1(1-vs^2)^{-1}ds$. From $2vq'=1/(1-v)-q$ we get $c_1=1/3$ and
+\[
+ (2j+1)c_j=(2j-3)c_{j-1}+\sum_{i=1}^{j-1}c_i c_{j-i}>0\qquad(j\ge2).
+\]
+Now
+\[
+ 1-f(v)=\sum_{j\ge1}\left(c_{j+1}+\frac{2}{(2j+1)(2j+3)}\right)v^j,\qquad
+ \tfrac12-h(v)=\sum_{j\ge1}\frac{v^j}{2j(j+1)} .
+\]
+The ratios of corresponding coefficients increase strictly, since
+$c_{j+2}/c_{j+1}>(2j+1)/(2j+5)>j/(j+2)$.
+The same holds after differentiation, and the ratio of the two differentiated series increases by pairing terms with interchanged indices in its derivative.
+
+As $k$ increases, both endpoints of $[v_B,v_A]$ increase. Thus
+\[
+ \frac{h(v_B)-h(v_A)}{f(v_B)-f(v_A)}
+\]
+is a strictly decreasing weighted average of $h'/f'$ with weight $-f'$, starting at $9/8$. The derivative of $\log(D_A/D_B)$ is positive precisely when this average exceeds $k$. Hence $D_A/D_B$ first increases and then decreases.
+
+At zero this ratio tends to $C(A)/C(B)<1$, where $C(A)=A^{A+1/2}e^{-A}/\Gamma(A+1)$. Indeed $g=(\log C)'$ tends to zero by convexity of $\log\Gamma$, and
+$g(A+1)-g(A)=\log(1+1/A)-1/(2A)-1/(2A+2)<0$
+by the trapezoid inequality. At infinity $Aq=k+A\log2+o(1)$, so the ratio tends to zero. Both derivatives integrate to one. Hence $D_A-D_B$ has successive signs $-,+,-$, giving the asserted single crossing after integration.
+
+For the skipped rank it suffices to check $k=399/500$. At this point
+\[
+ U_{1/2}(k,0)>0.794165,\qquad U_1(k,0)<0.794162,\qquad
+ U_{3/2}(k,0)>0.794164 .
+\]
+The rational enclosures in the proof of Corollary~\ref{all-ranks} verify all three comparisons. By the single crossing rank two loses to rank three below this value of $k$ and to rank one above it.
+\end{proof}
+
+\begin{corollary}\label{all-ranks}
+For equal means in $\R^n$ with $n\ge3$, the maximizing ranks as $k$ increases are, in order,
+$n,n-1,\ldots,3,1$. Each occurs on an open interval, and exactly two successive entries tie at each transition. The transition between ranks $m$ and $m+1$ tends to $3/4$ as $m\to\infty$.
+\end{corollary}
+\begin{proof}
+Put $V(x,k)=U_{1/x}(k,0)$ for $x>0$, with $V(0,k)=M(k)=2\Phi(\sqrt{2k})-1$. We first show strict concavity in $x$ on $0\le x\le1/32$ for $3/4\le k\le4/5$. By the derivative formula above and \href{https://dlmf.nist.gov/5.9.E10}{Binet's formula},
+\begin{align*}
+ V(x,k)&=\int_0^k M'(t)e^{R(x,t)}\,dt,\\
+ R(x,t)&=-2\int_0^\infty\frac{\arctan(xu)}{e^{2\pi u}-1}\,du+g(tx)-t j(tx),\\
+ g(y)&=\tfrac12\log\frac{2y}{1-e^{-2y}},\qquad
+ j(y)=\frac{q-1-\log q}{y},\qquad
+ q=\frac{\atanh\sqrt{1-e^{-2y}}}{\sqrt{1-e^{-2y}}}.
+\end{align*}
+All functions at zero are defined by continuity. For the Binet term we use $\int_0^\infty u^i/(e^{2\pi u}-1)\,du=i!\zeta(i+1)/(2\pi)^{i+1}$ for $i=1,3$, by expanding the denominator. At $x=0$, write $p=R_x=-1/12+t/2-2t^2/9$ and $r=R_{xx}=-t^2/6+8t^3/405$. Integrating $p$ and $p^2+r$ against $M'(t)=e^{-t}/\sqrt{\pi t}$ gives
+\begin{align*}
+ V_x(0,k)&=M'(k)\frac{2k(k-3/4)}9,\\
+ V_{xx}(0,k)&=2M'(k)\left(\frac{k}{144}-\frac{5k^2}{216}
+                +\frac{2k^3}{135}-\frac{2k^4}{81}\right)<-0.005 .
+\end{align*}
+Indeed $0.28<M'(k)<0.31$ here and the polynomial in parentheses decreases from $-3/320$ to a value above $-1/80$.
+
+Here are explicit error bounds for $0\le t\le4/5$. For $0\le y\le1/40$,
+\[
+ |g''+1/6|<0.0001,\qquad |j''+8/405|<0.0016.
+\]
+Indeed their series begin with $y/2-y^2/12$ and $2y/9-4y^2/405-134y^3/14175$, respectively. In both series the coefficients of degrees four through nine have modulus below $1/300$ by substitution of $q=\sum_{\ell\ge0}(1-e^{-2y})^\ell/(2\ell+1)$. On $|y|=1/4$, both functions have modulus below $8/3$ since $|1-e^{-2y}|<2/3$, $|q-1|<2/3$ and $|(1-e^{-2y})/(2y)-1|<2/3$. Thus the second derivative of either tail from degree ten is bounded by $(128/3)\sum_{\ell\ge10}\ell(\ell-1)10^{2-\ell}<0.00005$.
+The second derivative of the Binet term is bounded by $4x\int_0^\infty u^3/(e^{2\pi u}-1)\,du=x/60$. Consequently
+$|R_{xx}-r|<0.0015$. Since $|p|<0.175$ and $|r|<0.097$, we get
+$|R_x-p|<0.0031$, $|R|<0.0056$ and
+$|e^R(R_{xx}+R_x^2)-(r+p^2)|<0.0035$.
+This proves strict concavity. At $k=3/4$ the initial slope vanishes. At $k=4/5$ it exceeds $0.0024$, and $|V_{xx}|<0.02$ throughout. Hence every pair of ranks at least $64$ crosses in this interval. Strict concavity gives the strict ordering of successive crossings there, and their limit follows from the formula for $V_x(0,k)$.
+
+For the finite range, let $W_m(k)=U_{m/2}(k,0)$ and take
+$k_m=3/4+9m/[40(m^2+m+3)]$. For $3\le m\le64$ the following finite check gives the required neighboring comparisons.
+\[
+ W_m(k_m)-\max\{W_{m+1}(k_m),W_{m-1}(k_m)\}>4\cdot10^{-10},
+\]
+where at $m=3$ replace $W_2$ by $W_1$. The program \texttt{rank\_certificate.py} verifies these inequalities by integer interval arithmetic, rounding outwards to multiples of $10^{-55}$. Use
+$F_A(u)=e^{-u}u^A\sum_{j\ge0}u^j/\Gamma(A+j+1)$ through index $200$,
+$\log(1+z)=2\atanh(z/(2+z))$ through index $61$, and $e^u=(e^{u/128})^{128}$ through index $54$ in the inner exponential. Each tail is bounded by twice its last retained term. Half-integer gamma values follow by recurrence. The program computes $\pi$ by Machin's formula with fifty terms of the alternating series for each arctangent. Square roots use integer square roots rounded outwards. Thus every comparison is between rational bounds. It also checks the three small ranks at $399/500$ and the Taylor coefficients used above.
+
+For each $m$ the two inequalities at $k_m$ put the crossing with its larger neighbor strictly below the crossing with its smaller neighbor. Together with strict concavity for ranks at least $64$ this orders all consecutive crossings. On the interval between two such crossings, successive application of Proposition~\ref{rank-switch} in each direction shows that the intervening rank exceeds all others. At a crossing the same argument gives just the stated tie.
+\end{proof}
+
+\subsection{Optimal constants for the relative covariance estimate}
+
+Devroye, Mehrabian and Reddad \cite[Theorem~1.1]{DMR} compare the total variation of two Gaussian laws of equal mean with the truncated Frobenius norm of a relative covariance difference. We determine the best two constants for exactly their choice of parameter.
+
+\begin{theorem}\label{optimal-DMR}
+Suppose Gaussian laws $P,Q$ have the same mean and positive definite covariance matrices $\Sigma_1,\Sigma_2$, respectively. Let $x_i$ be the eigenvalues of $\Sigma_1^{-1}\Sigma_2-I$ and put $s=(\sum_i x_i^2)^{1/2}$. Then
+\begin{equation}\label{DMR}
+ C_*\min(1,s)\le\TV(P,Q)\le\min(1,s),
+\qquad C_*=2\left[\Phi(\sqrt{2\log2})-\Phi(\sqrt{\log2})\right].
+\end{equation}
+Both constants are best possible. For distinct laws lower equality holds precisely when one $x_i=1$ and all others vanish. The upper bound is strict for distinct laws.
+\end{theorem}
+
+\begin{proof}
+After whitening we compare independent coordinates of variances $1$ and $1+x_i$. Orient the half log likelihood to give scales $\lambda_i=x_i/(2+x_i)$, all of shape $a=1/2$ with zero intensities. The cost is
+\[
+ k=\sum_i K(x_i),\qquad
+ K(x)=\tfrac12\log(1+x/2)-\tfrac14\log(1+x).
+\]
+As $K'(x)=x/[4(1+x)(2+x)]$, the ratio $K(x)/x^2$ decreases on $(-1,\infty)$, with value $1/16$ by continuity at zero. If $0<s<1$, then $k\le K(-s)$. The general upper bound yields
+\[
+ \TV^2\le 1-e^{-2k}\le 1-\frac{2\sqrt{1-s}}{2-s}<s^2 .
+\]
+The last inequality follows since $(1+s)(2-s)\sqrt{1-s}$ decreases from two. For $s\ge1$ the upper estimate follows by equivalence of the measures. A single $x_i$ tending to $-1$ gives sharpness.
+
+For the lower bound it suffices to treat $0<s\le1$. If $s>1$, mapping each input $X$ to $X/\sqrt s+\sqrt{1-1/s}\,Z$ with independent standard normal vector $Z$ replaces $x_i$ by $x_i/s$. This strictly decreases total variation because convolution by a positive Gaussian density makes the two nonzero Jordan parts overlap. For fixed $0<s\le1$ the minimum is attained, since approaching a coordinate $-1$ gives $k\to\infty$ and $\TV\to1$.
+
+\paragraph{A dominant coordinate.}
+Consider a minimizer for which $\TV\le C_*s$. We claim that
+\begin{equation}\label{dominant}
+ x=\max_i x_i>7/10,\qquad x>4s/5 .
+\end{equation}
+For this we use
+\[
+ C_*<1/6,\qquad
+ \frac{K(7/10)}{(7/10)^2}>\eta,\qquad K(4/5)+K(3/5)>\eta,
+ \qquad \eta=699/20000 .
+\]
+These elementary comparisons can be checked as follows. In the integral for $C_*$ bound $e^{-v^2}$ by its Taylor polynomial through $v^8/24$ and integrate on $[0.5886,0.8326]$ with prefactor $2/\sqrt\pi$, using $\pi>3.14$ and $0.6931<\log2<0.6932$. For the other two use $4K(x)=\log(1+x^2/(4+4x))$ and $\log t>2(u+u^3/3)$ for $u=(t-1)/(t+1)>0$.
+
+Indeed $k\ge\eta s^2$ would give $\TV>s/6$ by Corollary~\ref{linear-tv}, since $1-e^{-\eta s^2}\ge s^2(\eta-\eta^2/2)>\pi^2s^2/288$. Monotonicity of $K(x)/x^2$ proves the first claim. A negative coordinate with $|x_i|\ge4s/5$ would already contribute at least $s^2/25$. If all $|x_i|\le4s/5$, we have $K(x_i)\ge s^2K(|x_i|/s)$. The function $v\mapsto K(\sqrt v)$ is concave, by the formula for $K'$. Among nonnegative $v_i$ of sum one bounded by $16/25$, the sum of these concave functions is minimized at a permutation of $(16/25,9/25,0,\ldots)$. This again forces $k\ge\eta s^2$, proving \eqref{dominant}.
+
+\paragraph{The level at a stationary point.}
+Write $z=x/(2+x)$ for the unique dominant scale and $G$ for its gamma variable. All remaining coordinates have $|x_j|<3/5$. We show that no such coordinate is active. Group equal nonzero scales, writing $a_i$ for their grouped shapes. The derivative of $\TV=1-e^{-k}L$ in a central scale is $2e^{-k}d_i$ times the corresponding derivative of the cost by \eqref{lgradient}. Thus the multiplier condition at fixed $s^2$ gives
+\begin{equation}\label{DMRshift}
+ d_i=D(1+x_i)(2+x_i)
+\end{equation}
+with a common $D>0$, by variation of the individual nonzero coordinates. Indeed, $\partial_{x_i}\TV=2e^{-k}d_i K^\prime(x_i)$, and the corresponding constraint derivative is $2x_i$. In particular $d_z>d_j$ for $j$ outside the dominant coordinate. The mixed moment formula from size biasing gives $\av{G U_j}=a a_j d_{z,\lambda_j}$. Here
+\[
+ d_{z,\lambda_j}-d_z=\lambda_j\frac{d_z-d_j}{z-\lambda_j}
+\]
+by partial fractions. Multiplying the level equation by $G$ therefore gives
+\begin{align*}
+ \bar v:=\frac{\av{G^2}}{\av{G}}
+ &=a+\frac1z\sum_i a_i(\atanh\lambda_i-\lambda_i)
+    -\frac1z\sum_{j:\lambda_j\ne z}a_j\lambda_j^2
+                        \frac{d_z-d_j}{(z-\lambda_j)d_z}\\
+ &\le\frac12+\frac{3}{16}\sum_{i:x_i>0}\lambda_i^2
+ \le\frac12+\frac3{64}<\frac{11}{20},
+\end{align*}
+where the sum on the last line uses the original ungrouped coordinates. We used $\atanh u-u\le3u^3/8$ for $0\le u\le1/3$ and $\lambda_i\le x_i/2$ for positive $x_i$.
+
+Write $Y=zG-W$, where $W$ is independent of $G$, and set $v=W/z$. Under weight $f_{a+1}(v)/(z d_z)$ the remaining variables have a probability law $\nu$ on $v>0$ with mean $\bar v$. For any smaller positive scale $w$ put $t=w/z$. As in Proposition~\ref{small-center},
+\[
+ \frac{d_{z,w}}{d_z}=\E_\nu g_t(v)
+ \le \E_\nu\frac{v}{(1-t)v+ta}
+ \le\frac{\bar v}{(1-t)\bar v+ta}.
+\]
+The first bound replaces $(1-u/v)^a$ by $e^{-au/v}$ in the defining integral, and the last uses concavity. Hence
+\[
+ \frac{d_w}{d_z}\ge\frac{a}{(1-t)\bar v+ta}\ge\frac{10}{11}
+ >\frac{(1+3/5)(2+3/5)}{(1+7/10)(2+7/10)},
+\]
+contrary to \eqref{DMRshift}.
+
+For a negative coordinate $-u$ put $w=u/(2-u)$ and $t=w/z$. Keep only $v>0$ when evaluating $d_{-w}$. By $a=1/2$ and exponential convolution,
+\begin{align*}
+ \frac{d_{-w}}{d_z}
+ &\ge \E_\nu\int_0^\infty
+        \frac{e^{-(1+t)y}}{2\sqrt{v(v+ty)}}\,dy\\
+ &\ge \E_\nu\int_0^\infty\frac{e^{-(1+t)y}}{2v+ty}\,dy
+ \ge\frac1{2(1+t)\bar v+t}.
+\end{align*}
+The last step uses Jensen with an exponential of rate $1+t$. Since $t\le27u/[7(2-u)]$,
+\[
+ (1-u)(2-u)\big[2(1+t)\bar v+t\big]
+ \le (1-u)(11/5+7u)\le529/175<(1+7/10)(2+7/10).
+\]
+This also contradicts \eqref{DMRshift}.
+
+\paragraph{The remaining one-dimensional comparison.}
+The single coordinate must be $x=s$. Its total variation equals
+\[
+ V(s)=2\big[\Phi(\sqrt{1+s}\,v)-\Phi(v)\big],\qquad
+ v=\sqrt{\log(1+s)/s}.
+\]
+Here $V'(s)=v\Phi'(v)/(1+s)$ is strictly decreasing since $v$ decreases from one and $v\Phi'(v)$ increases for $0<v<1$. Thus $V(s)\ge s V(1)=sC_*$, strictly for $0<s<1$. This proves the lower bound and its equality characterization.
+\end{proof}
+
+\subsection{Mean and covariance changes}
+
+Arbas, Ashtiani and Liaw \cite[Theorem~1.8 of the preprint]{AAL} compare total variation with a maximum of two parameter errors when $\TV<1/600$. We give a global version with truncation and identify the limiting constants near identical laws.
+
+\begin{corollary}\label{global-aal}
+Allow arbitrary means $\mu_1,\mu_2$ in Theorem~\ref{optimal-DMR}. Set
+$\delta=\|\Sigma_1^{-1/2}(\mu_1-\mu_2)\|_2$ and
+$\Delta=\max\{s,\delta\}$. Then
+\[
+ C_*\min(1,\Delta)\le\TV(P,Q)\le\min(1,\Delta).
+\]
+The constants are optimal for this global truncated comparison. For distinct laws the upper inequality is strict, and lower equality requires equal means and the covariance pair giving lower equality in Theorem~\ref{optimal-DMR}.
+The optimal asymptotic constants, allowing all dimensions, are
+\[
+ \lim_{\eps\downarrow0}\inf_{0<\Delta\le\eps}\frac{\TV}{\Delta}
+    =\frac1{\sqrt2\,\pi},\qquad
+ \lim_{\eps\downarrow0}\sup_{0<\Delta\le\eps}\frac{\TV}{\Delta}
+    =\frac12\sqrt{\frac3\pi}.
+\]
+\end{corollary}
+\begin{proof}
+Whiten the first law and diagonalize the second covariance. With the second mean now $u$ of norm $\delta$,
+\[
+ k=\sum_i K(x_i)+\frac14\sum_i\frac{u_i^2}{2+x_i}.
+\]
+ For fixed covariances, total variation is minimized at equal means. Indeed $\int\min(p,q)$ is the integral over levels of the volumes of intersections of two ellipsoids. At every level this volume is an even log-concave function of the relative translation by Pr\'ekopa's theorem.
+
+This proves the lower estimate if $s\ge\delta$ or $s\ge1$. Otherwise $k\ge\delta^2/12$ by the affinity formula, and Corollary~\ref{linear-tv} gives
+\[
+ \TV\ge(2\sqrt2/\pi)\sqrt{1-e^{-1/12}}\min(1,\delta)
+ > C_*\min(1,\delta).
+\]
+For equality it remains to consider $\Sigma_2=\operatorname{diag}(2,1,\ldots,1)$ after whitening. A nonzero translation along the first coordinate strictly decreases the second law's probability of $|X_1|\le\sqrt{2\log2}$, the optimal test set for equal means. A nonzero translation confined to the other coordinates makes the density difference take both signs on every first-coordinate slice, so projection onto that coordinate strictly decreases total variation.
+
+For $0<d=\Delta<1$, the affinity formula gives $k\le K(-d)+d^2/[4(2-d)]$. To see that $1-e^{-2k}<d^2$, note that
+\[
+ \log\frac{(1+d)(2-d)\sqrt{1-d}}2+\frac{d^2}{2(2-d)}
+\]
+vanishes at zero and has derivative
+$d(d^3-9d^2+16d-10)/[2(1-d^2)(2-d)^2]<0$.
+For $d\ge1$ strictness follows from equivalence. Sharpness follows from Theorem~\ref{optimal-DMR}.
+
+Finally $H^2=s^2/16+\delta^2/8+O(\Delta^3)$ uniformly in dimension. Corollary~\ref{linear-tv} gives both limiting inequalities. For the first constant take the minimizing pairs of Theorem~\ref{tv} as $A\uparrow1$. For the second take $\Sigma_1=I$, change $m$ variances by $t/\sqrt m$ each, and shift the mean by $t$ in an independent direction. For fixed $m$, differentiating the normal density at $t=0$ gives
+\[
+ \lim_{t\downarrow0}\frac{\TV}{t}
+ =\frac12\E\left|Z+\frac1{2\sqrt m}\sum_{i=1}^m(g_i^2-1)\right|
+\]
+for independent standard normals. Differentiation holds in $L^1$ by Gaussian domination in fixed dimension. As $m\to\infty$ the random variable inside the absolute value converges in law to $\N(0,3/2)$ with uniformly bounded second moment. This gives the second constant.
+\end{proof}
+
+The two global comparisons hold also for semidefinite covariance matrices on a common affine support after restriction to that support. The inequalities extend to countable products of whitened coordinate pairs, allowing $s,\delta$ to be infinite. Indeed, total variation on increasing finite coordinate sets converges to that on the product by the conditional expectation argument of Section~\ref{sec:real}.
+
+\section{Sharp first moments for centered gamma sums}
+
+Define
+\[
+ B(a)=\frac{2a^{a-1/2}e^{-a}}{\Gamma(a)},\qquad
+ B(a,b)=\frac{B(a)B(b)}{B(a+b)} .
+\]
+These are the normalized absolute moments of a centered gamma variable and a balanced difference of two gamma variables. We first solve the problem with shape parameters fixed in advance.
+
+\begin{theorem}\label{gamma-moments}
+Fix $n\ge2$ and $0<a_1\le\cdots\le a_n$. Among nonzero centered sums \eqref{Y} of these shapes, with any real coefficients including zero, noncentralities $c_i\ge0$ and independent normal part,
+\begin{equation}\label{gamma-centered}
+ B(a_1,a_2)\le\frac{\E|Y|}{\|Y\|_2}\le\ga .
+\end{equation}
+Lower equality requires precisely two active indices with the two smallest shapes, central, with $\lambda_i a_i+\lambda_j a_j=0$ and $\sigma=0$. Upper equality requires a pure normal variable. For one available gamma variable the minimum is $B(a_1)$, attained by the central variable alone. With $\sigma=0$ and all $c_i=0$, the sharp upper endpoint for a finite list is $B(\sum_i a_i)$, with all scales equal and nonzero. In particular,
+\[
+ B(a,a)=\sqrt{\frac{2}{\pi a}}\frac{\Gamma(a+1/2)}{\Gamma(a)}
+ \qquad(a>0).
+\]
+For countably many available shapes bounded below by a positive number, the lower endpoint is the infimum of $B(a_i,a_j)$ over distinct indices, with the same equality characterization, using a minimizing pair if one exists. The upper bound and its equality case in \eqref{gamma-centered} are unchanged.
+\end{theorem}
+
+\subsection{The moment equations}
+
+The next lemma applies also to noncentered sums. In differentiating the ratio, we keep the mean $b$ fixed except when explicitly varying it. Put
+\[
+ V=\E Y^2,\qquad J(Y)=\frac{\E|Y|}{\sqrt V},\qquad
+ d=\frac{\E|Y|}{2V}.
+\]
+
+\begin{lemma}\label{moment-eq}
+At any extremum of $J$ under variations of the nonzero scales, strictly positive intensities and positive normal variance, the relations \eqref{dconst} hold with the above $d$. On restricting to central gamma variables with $\sigma=0$, only the scale variations are needed.
+\end{lemma}
+\begin{proof}
+For a positive $c_i$, differentiating $\E|Y|$ before normalization gives
+\[
+ \E\big[|Y+\lambda_i E_i|-|Y|-\lambda_i\sgn(Y)\big]
+   =2\lambda_i^2 d_i .
+\]
+The first equality with the derivative follows from the Poisson mixture and the correction of the mean. The evaluation uses \eqref{exp-shift} twice. For the scale derivative use size biasing in \eqref{bias} to obtain
+\[
+ \partial_{\lambda_i}\E|Y|
+  =\E[(U_i-A_i)\sgn Y]
+  =2\lambda_i\big[(a_i+c_i)d_i+c_i d_{ii}\big].
+\]
+All differentiations are justified by the finite first moments, the Poisson series and the absence of atoms at zero. At an extremum each derivative equals $d$ times the corresponding derivative of $V$. These derivatives of $V$ are $2\lambda_i^2$ and $2\lambda_i(a_i+2c_i)$, respectively. This gives the asserted identities for the shifts. If $\sigma>0$, the derivative of $\E|Y|$ with respect to $\sigma^2$ is $d_0$ by the heat equation, giving $d_0=d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gamma-moments}]
+For a fixed finite list and $V=1$, compactness follows as in Lemma~\ref{compact}, keeping the original labels. Terms with scale tending to zero and nonvanishing variance become part of the permissible normal term. For central variables without this term, use the compact ellipsoid of coefficients. Apply Lemma~\ref{moment-eq} after grouping equal nonzero scales. By Proposition~\ref{rigid} the only candidates besides the normal are a single central group of shape $\alpha$ and two central groups of shapes $\alpha,\beta$ with $\alpha\lambda_1+\beta\lambda_2=0$.
+
+In the first case integration of $(x f_\alpha(x))'=(\alpha-x)f_\alpha(x)$ gives $\E|G_\alpha-\alpha|=2\alpha f_\alpha(\alpha)$, hence the ratio $B(\alpha)$. In the second case write $s=\alpha+\beta$. The variable $W=G_\alpha/(G_\alpha+G_\beta')$ has law $\operatorname{Beta}(\alpha,\beta)$ and is independent of the sum. By integrating the derivative of $x^\alpha(1-x)^\beta$ above the mean of $W$,
+\[
+ \E|W-\alpha/s|=
+ \frac{2(\alpha/s)^\alpha(\beta/s)^\beta\Gamma(s)}
+      {s\,\Gamma(\alpha)\Gamma(\beta)} .
+\]
+Since $\beta G_\alpha-\alpha G_\beta'=s(G_\alpha+G_\beta')(W-\alpha/s)$ has variance $\alpha\beta s$, this gives $B(\alpha,\beta)$.
+
+The function $\log B$ is strictly concave. Indeed
+\[
+ (\log B)''(a)=\frac1a+\frac1{2a^2}
+                  -\sum_{j=0}^\infty(a+j)^{-2}<0
+\]
+by the strict trapezoid bound for $(a+x)^{-2}$ on the positive half-line. Stirling's formula gives $B(a)\to\ga$, so $B$ is strictly increasing. Thus $B(\alpha,\beta)$ increases strictly in each variable and is strictly less than $B(\min(\alpha,\beta))$. These comparisons give both endpoints and all equality assertions. The displayed expression for $B(a,a)$ follows from gamma duplication.
+
+For countably many terms, pass to the limit in finite truncations using $L^2$ convergence. A nonzero extremizer still satisfies Lemma~\ref{moment-eq} for every finite set of variations. Proposition~\ref{rigid} again gives the complete list. The lower bound is approached by taking successive pairs of shapes realizing its infimum in the limit.
+\end{proof}
+
+The calculation gives a simple distinction between the two upper estimates. For central variables of fixed finite shapes the maximizing coefficients are all equal. Allowing a normal part raises that endpoint to $\ga$. In the noncentral family even a single term approaches the latter as its intensity tends to infinity.
+
+\section{The optimal shift and the unrestricted first moment}
+
+\begin{theorem}\label{unrestricted}
+Let $a>0$ and $a_i\ge a$ in \eqref{Y}. For every $b\in\R$ we have
+\[
+ \E|Y|\ge m(a)\sqrt{\E Y^2}.
+\]
+For nonzero $Y$ equality holds precisely for a nonzero multiple of $G_a-t_a$ with one active central term of shape $a$ and no independent normal part. The constant $m(a)$ defined in \eqref{tdef} is strictly increasing in $a$.
+\end{theorem}
+
+\subsection{Exclusion of signed sums at a minimum}
+
+Minimize $J$ in the entire family of Theorem~\ref{unrestricted}. We include every finite or countable list of shapes at least $a$, so that an independent term may be added to any candidate. A minimizer exists by Lemma~\ref{compact} since $J$ is invariant under positive scaling. Constants are excluded by strict Cauchy--Schwarz for a nondegenerate gamma variable. The following second variation will be used twice. If $W$ is a variation at a stationary point and differentiation is valid, then
+\begin{equation}\label{2nd}
+ \frac{\sqrt V}{2d}\left.\frac{d^2}{ds^2}J(Y+sW)\right|_{s=0}
+ =\frac{\av{W^2}}d-\E W^2+\frac{(\E YW)^2}{V}.
+\end{equation}
+Indeed the second derivative of the numerator is $2\av{W^2}$ and its first derivative is $2d\E YW$. We justify the second derivative in each application below.
+
+A minimizer must have $b\ne0$. Otherwise Proposition~\ref{rigid} and Lemma~\ref{moment-eq} leave the three centered forms. A pure normal is excluded by $B(a)<\ga$. A single centered gamma variable can be improved by a small shift, since $\Prob(G_\alpha<\alpha)>1/2$ for every shape $\alpha$. To see this, the density of $v=\log(G_\alpha/\alpha)$ is proportional to $\exp(\alpha(v-e^v))$ and is larger at $-v$ than at $v$ for $v>0$. Thus the shift derivative of the numerator is nonzero, and that of the denominator vanishes.
+
+For a balanced pair take $W=U_i$, so the change in scale is accompanied by a change in the mean. The two coefficients have opposite signs and the level passes through the origin. To justify \eqref{2nd} factor out the independent positive radius $U_i+U_j$ and use the beta variable $U_i/(U_i+U_j)$. The remaining affine function has a simple interior zero for all sufficiently small $s$. Differentiating its absolute moment twice therefore evaluates the beta density at this zero, giving $2\av{U_i^2}$ after restoring the first moment of the radius. By \eqref{diag} the right side of \eqref{2nd} is
+\[
+ -a_i+\lambda_i^2a_i^2/V<0.
+\]
+This excludes the pair.
+
+Change signs if necessary so $b>0$. Lemma~\ref{level} excludes infinitely many groups. We show also that $\sigma=0$. If $\sigma>0$ choose an integer $m\ge2a$ and independent standard normals $Z_1=Z,Z_2,\ldots,Z_m$, with the new variables independent of the original ones. For both signs of $s$ the perturbation
+\[
+ Y+s\sum_{j=1}^m(Z_j^2-1)
+\]
+is admissible. Completing the square in $\sigma Z+s(Z^2-1)$ and grouping with the other squares gives a single noncentral gamma term of shape $m/2$. The first variation of $V$ vanishes, while that of the numerator is
+\[
+ \E[(Z^2-1)\sgn Y]=2\sigma\av{Z}
+\]
+by Gaussian integration by parts. Hence $\av{Z}=0$, contrary to $0=\av{Y}=bd$ from \eqref{dconst} and \eqref{offdiag}.
+
+By Proposition~\ref{rigid}, $T\ne0$ and $p_Y$ is continuous at zero. Adding an independent normal of variance $s$ gives right derivative $d_0$ of the numerator at $s=0$. Thus $d_0\ge d$. Equation \eqref{total-mass} gives $T>0$, so there is exactly one positive scale, with a central variable. Divide by this scale and retain the notation $b,V,d,T$ for the new parameters. Write
+\[
+ Y=P-W,\qquad P\sim G_\alpha,\qquad W=T+\sum_j z_j U_j,\quad z_j>0 .
+\]
+Here $\alpha-b-\sum_j z_j A_j=T>0$. Suppose one of the negative terms is present. For this index $j$ put $W'=W+z_j E$ with an independent exponential $E$. The level identities and the positive scale $1$ give
+\[
+ d_0=\E f_\alpha(W),\qquad
+ d=\E f_\alpha(W')=\frac1\alpha\E[W'f_\alpha(W')].
+\]
+The last identity uses the mixed shift of the positive scale and $-z_j$. Under probability weight $f_\alpha(W')/d$, denoted by $\nu$, the mean of $W'$ is $\alpha$. Exponential integration by parts yields
+\[
+ \frac{b}{z_jT}
+ =\frac{d_0-d}{z_jd}
+ =1-(\alpha-1)\E_\nu(1/W').
+\]
+If $\alpha\ge1$, Jensen gives $b/z_j\le T/\alpha<1$. If $\alpha<1$, use $W'\ge T$ to get $b/z_j\le T+1-\alpha<1$.
+
+Now use \eqref{2nd} with variation $U_j$. Conditional on $W$ and $U_j$, the gamma density at $W-sU_j$ is bounded uniformly for $|s|<z_j/2$ since its argument is at least $T$. Thus the second derivative follows by dominated convergence. By \eqref{diag} the right side of \eqref{2nd} equals
+\begin{align*}
+ A_j b/z_j-v_j+\frac{(A_j b-z_jv_j)^2}{V}
+ &=(A_j b/z_j-v_j)
+    \left(1+\frac{z_j^2}{V}(A_j b/z_j-v_j)\right)<0 .
+\end{align*}
+The first factor is negative because $v_j\ge A_j$, and the second is positive since $V>z_j^2 v_j$. This contradiction shows that every minimizer is a single central gamma variable with a threshold strictly between zero and its mean.
+
+\subsection{The single gamma variable}
+
+For $0<t<\alpha$ write $b=\alpha-t$. Direct integration gives
+\[
+ \E|G_\alpha-t|
+   =b(1-2F_\alpha(t))+2t f_\alpha(t).
+\]
+The derivative of its ratio to $\sqrt{\alpha+b^2}$ has the sign of
+\[
+ J_\alpha(t)=2bt f_\alpha(t)/\alpha-(1-2F_\alpha(t)),\qquad
+ J_\alpha'(t)=\frac{2b(1+b)}{\alpha}f_\alpha(t)>0 .
+\]
+Since $J_\alpha(0+)=-1$ and $J_\alpha(\alpha)>0$, this proves the uniqueness assertion in \eqref{tdef}.
+
+\begin{lemma}\label{shape-order}
+For $0<a<c$ and $0\le h<\sqrt c$ we have
+\[
+ \E\left|\frac{G_c-c}{\sqrt c}+h\right|
+ >
+ \E\left|\frac{G_a-a}{\sqrt a}+h\right|.
+\]
+\end{lemma}
+\begin{proof}
+First $\Prob(G_\alpha<\alpha)$ decreases strictly in $\alpha$. Indeed in the logarithmic variable $v$ above set $s=e^v-1-v$. For every $s>0$ let $v_-<0<v_+$ be its two preimages. Conditional on $s$, the odds for the negative branch are
+\[
+ \frac{e^{v_+}-1}{1-e^{v_-}} .
+\]
+Their logarithmic derivative with respect to $s$ is
+\[
+ \frac{e^{v_+}}{(e^{v_+}-1)^2}
+ -\frac{e^{v_-}}{(1-e^{v_-})^2}>0,
+\]
+since $-v_->v_+$, which follows from $\sinh v>v$ for $v>0$. The distribution of $s$ has density proportional to $e^{-\alpha s}$ times a fixed positive function. Increasing $\alpha$ strictly decreases the expectation of the conditional probability of the negative branch.
+
+Let $p_\alpha$ be the density of $(G_\alpha-\alpha)/\sqrt\alpha$. At zero $p_\alpha(0)=B(\alpha)/2$ is strictly increasing. For $x>-\sqrt a$,
+\[
+ \frac{d}{dx}\log\frac{p_c(x)}{p_a(x)}
+   =\frac{(\sqrt c-\sqrt a)(1-x^2)}
+          {(x+\sqrt a)(x+\sqrt c)} .
+\]
+On $(-\sqrt c,-\sqrt a)$ only $p_c$ is positive. Thus on $(-\sqrt c,0)$ the signs of $p_c-p_a$ occur in the order $+,-,+$, since its integral is negative by the first paragraph and it is positive near zero. The difference of the two distribution functions changes once from positive to negative there. Its integral up to zero is $(B(c)-B(a))/2>0$ by centering. The integral up to each point of $(-\sqrt c,0]$ is therefore also positive. Taking that point to be $-h$ and using $|x+h|=x+h+2(-x-h)_+$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{unrestricted}]
+Apply Lemma~\ref{shape-order} with $h=(c-t_c)/\sqrt c$. After division by $\sqrt{1+h^2}$ the left side is $m(c)$. The right side is at least $m(a)$, since if $h\ge\sqrt a$ it is $h/\sqrt{1+h^2}\ge\sqrt{a/(a+1)}>m(a)$, and otherwise the single-variable derivative computation applies. Thus the optimal shape is the smallest permissible one, proving the theorem.
+\end{proof}
+
+\section{Gaussian polynomials and vector equality cases}
+
+\begin{proof}[Proof of Theorem~\ref{moments}]
+For finitely many inputs write the polynomial as
+\[
+ P=b+g^{\mathsf T}M g-\tr M+\ell^{\mathsf T}g,\qquad
+ \E P^2=b^2+2\|M\|_{\rm HS}^2+\|\ell\|^2 .
+\]
+Diagonalize the real symmetric matrix $M$. For a nonzero eigenvalue $\mu_i$ and the corresponding linear coefficient $\ell_i$, the centered contribution is
+\[
+ \mu_i(g_i^2-1)+\ell_i g_i
+ =2\mu_i\left(\tfrac12(g_i+\ell_i/(2\mu_i))^2
+                       -\tfrac12-\frac{\ell_i^2}{8\mu_i^2}\right).
+\]
+It gives a centered gamma term of scale $2\mu_i$, shape $1/2$ and intensity $\ell_i^2/(8\mu_i^2)$. The contribution on the kernel is an independent normal variable. In countably many inputs the same second-moment identity identifies the closure with triples consisting of a constant, a symmetric Hilbert--Schmidt operator and a square-summable linear part. Diagonalize the compact self-adjoint operator and use the displayed expansion in $L^2$. The centered quadratic terms are understood as a convergent series, so no trace-class assumption is needed.
+
+Theorems~\ref{gamma-moments} and~\ref{unrestricted} give the asserted constants. The single shifted gamma variable of shape $1/2$ requires one eigenvalue and zero linear part. The two central variables of opposite equal scales correspond to $g_1^2-g_2^2$ up to scale, which factors into two independent normal linear forms. The upper equality case is precisely $M=0$ under centering. All of these forms occur.
+\end{proof}
+
+\begin{theorem}\label{vector}
+Let $Q$ be a centered random vector in a separable real Hilbert space, with $\E\|Q\|^2<\infty$, whose coordinates are in the closed Gaussian polynomial space of degree at most two. Let $G_C$ be a centered Gaussian vector with covariance $C=\E(Q\otimes Q)$. Then
+\[
+ \ga\E\|G_C\|\ \le\ \E\|Q\|\ \le\ \E\|G_C\|.
+\]
+Both endpoints are attainable for each covariance if additional inputs are allowed. For $Q\ne0$, upper equality holds precisely for vectors of linear forms. The vectors giving lower equality belong to one of two families.
+\begin{enumerate}
+ \item $Q=XV$ with $X$ a standard normal linear form and $V$ a vector of centered Gaussian linear forms independent of $X$,
+ \item $Q=u(g_1^2-g_2^2)/2+v g_1g_2$ with fixed vectors $u,v$ and independent standard normal linear forms $g_1,g_2$.
+\end{enumerate}
+At a given covariance the two types have the same distribution whenever both occur.
+\end{theorem}
+
+\begin{proof}
+In finite output dimension take an independent standard normal vector $h$. Then $\E_h|\langle h,q\rangle|=\ga\|q\|$ for each fixed $q$. Integrate \eqref{centered} for the scalar projections $\langle h,Q\rangle$, whose standard deviations are $\sqrt{\langle Ch,h\rangle}$. Their mean standard deviation equals $\E\|G_C\|$ by diagonalization. This proves the bounds. Every scalar projection of either lower equality family is zero or a product of independent normal linear forms. Its law is determined by its variance, proving the distributional assertion.
+
+For countable output coordinates, pass through finite truncations. To see the equality condition, regard $\sum_j h_j Q_j$ as a Gaussian random element of the scalar $L^2$ space of the input variables. It converges in mean square over $h$ since $\sum_j\|Q_j\|_2^2<\infty$. The support of its law contains every finite coordinate combination. Indeed take a sufficiently long head approximating the prescribed coefficients and use independence and the small expected squared norm of the tail. The deficits in \eqref{centered} are nonnegative continuous functions of the scalar element in $L^2$. Vector equality forces their respective expectations to vanish, hence equality for every finite linear combination. This also holds for all projections by continuity.
+
+The upper assertion now follows directly. For the lower assertion there is no linear part, and the quadratic operators of the scalar coordinates span a real space $\mathcal S$ of trace-zero symmetric operators of rank at most two. We give the classification for completeness. If $\mathcal S\ne0$, choose $A=J\oplus0$ in this space after diagonalization and rescaling, with $J=\operatorname{diag}(1,-1)$. Write another element in corresponding blocks as
+\[
+ B=\begin{pmatrix}H&D\\D^*&E\end{pmatrix}.
+\]
+The Schur complement of $J+tH$ in $A+tB$ vanishes for small $t$ by the rank condition. Thus $t E=t^2 D^*(J+tH)^{-1}D$. Expansion gives
+\[
+ E=0,\qquad D^*JD=0,\qquad D^*JHJD=0 .
+\]
+In particular $H$ has diagonal entries $p,-p$ and off-diagonal entry $q$. If all $D$ vanish, we have the second type. Otherwise the image of each $D$ lies in one of the two null lines of $J$. Each line condition defines a linear subspace of $\mathcal S$ and two proper subspaces cannot cover it. Hence one line $\R w$, $w=(1,\eps)$ with $\eps=\pm1$, works for every $B$. For $D\ne0$ we obtain $w^{\mathsf T}JHJw=-2\eps q=0$. By linearity this holds for all $B$. Thus $D=wr^*$ and the quadratic form factors as
+\[
+ (g_1+\eps g_2)\big(p(g_1-\eps g_2)+2\langle r,g_\perp\rangle\big).
+\]
+The first factor is common and orthogonal to all second factors. Normalizing it gives the first type. Square summability of second factors follows from $\E\|Q\|^2<\infty$ and independence.
+\end{proof}
+
+\section{Quantitative stability at the upper Gaussian bound}
+
+The fourth cumulant measures the deficit at the upper endpoint even for noncentral variables. With $\E Y=0$ and $\Var Y=1$ in \eqref{Y}, put
+\[
+ \delta=\sup_i|\lambda_i|,\qquad
+ \kappa_3=2\sum_i(a_i+3c_i)\lambda_i^3,\qquad
+ \kappa_4=6\sum_i(a_i+4c_i)\lambda_i^4.
+\]
+The empty supremum is zero. By \eqref{cfseries}, $\kappa_3=\E Y^3$ and $\kappa_4=\E Y^4-3$.
+
+\begin{theorem}\label{upper-stability}
+For shapes $a_i\ge a>0$, uniformly in the number of summands,
+\[
+ \ga-\E|Y|\asymp_a\kappa_4 .
+\]
+As $\delta\to0$,
+\begin{equation}\label{edgeworth}
+ \ga-\E|Y|=\frac{\ga}{24}(\kappa_4-\kappa_3^2)
+            +O_a(\delta^2\kappa_4).
+\end{equation}
+The smallest and largest limiting ratios of the deficit to $\kappa_4$ at this endpoint are $\ga/96$ and $\ga/24$, respectively. If all $c_i=0$, the former becomes $\ga/72$. These values are attained in the limit already for the real Gaussian polynomial class, with the last restriction corresponding to the absence of a linear term in the nonzero eigenspaces.
+\end{theorem}
+
+\begin{proof}
+The variance constraint implies $6a\delta^4\le\kappa_4\le12\delta^2$. By Cauchy--Schwarz and $8(\alpha+3c)^2\le9(\alpha+2c)(\alpha+4c)$,
+\[
+ \kappa_3^2\le
+ 4\sum_i(a_i+2c_i)\lambda_i^2
+ \sum_i\frac{(a_i+3c_i)^2}{a_i+2c_i}\lambda_i^4\le\tfrac34\kappa_4 .
+\]
+With zero intensities the factor is $2/3$.
+
+For small positive $\delta$, let $T=\delta^{-1/5}$. On $[0,T]$ write the logarithm of the characteristic function as $-t^2/2+x+iy$. For $j\ge4$ the coefficient of $(it)^j$ in \eqref{cfseries} summed over the coordinates is bounded in magnitude by $\kappa_4\delta^{j-4}/24$. Consequently
+\[
+ x=\kappa_4t^4/24+O(\delta^2\kappa_4t^6),\qquad
+ y=-\kappa_3t^3/6+O(\delta\kappa_4t^5),
+\]
+with $|x|+|y|=o(1)$ uniformly. Expansion of $e^x\cos y$ gives
+\begin{align*}
+ \operatorname{Re}\phi_Y(t)-e^{-t^2/2}
+ &=e^{-t^2/2}\bigg[\frac{\kappa_4t^4}{24}-\frac{\kappa_3^2t^6}{72}\\
+ &\qquad+O\big(\delta^2\kappa_4(t^6+t^8+t^{10}+t^{12})\big)\bigg].
+\end{align*}
+Use the identity
+\[
+ \ga-\E|Y|=\frac{2}{\pi}\int_0^\infty
+       \frac{\operatorname{Re}\phi_Y(t)-e^{-t^2/2}}{t^2}\,dt,
+\]
+which follows by integrating $(1-\cos tx)/t^2$ first. For the tail, \eqref{mgf} and $\log(1+x)\ge x/(1+x)$ give
+\[
+ |\phi_Y(t)|\le\exp\left(-\frac{t^2}{2(1+\delta^2t^2)}\right).
+\]
+The right side decreases in $t\ge0$, so the omitted integral is $O(T^{-1}e^{-T^2/4})$, negligible relative to $\delta^2\kappa_4$. Evaluating the two half-Gaussian moments gives \eqref{edgeworth}.
+
+If the deficit tended to zero with $\delta$ bounded below, Lemma~\ref{compact} would give upper equality with a nonzero limiting scale, contrary to Theorem~\ref{gamma-moments}. On such a region $\kappa_4$ is bounded above and away from zero. This proves the global comparison. Finally, $\kappa_3^2/\kappa_4$ tends to $3/4$ for one standardized summand of fixed shape and growing intensity. It equals $2/3$ for equal positive central scales without normal part, and zero for matched opposite scales. In the last two cases take an increasing number of terms with variance normalized to one. All examples allow shape $1/2$.
+\end{proof}
+
+\section{Stability at the two lower bounds}
+
+We now work with real Gaussian polynomials $P$ of degree at most two, normalized by $\E P^2=1$. The dimension is arbitrary and may be countably infinite. Distances are taken in $L^2$ on the underlying Gaussian space. Unused independent coordinates may be adjoined.
+
+\begin{lemma}\label{stability-compact}
+A sequence with $\E P=0$ and $\E|P|\to2/\pi$ has distance tending to zero from the set of products of two orthogonal unit Gaussian linear forms. A sequence with $\E|P|\to m(1/2)$ has distance tending to zero from the set of signed normalized shifts $X^2-2t_{1/2}$ of unit Gaussian squares.
+\end{lemma}
+\begin{proof}
+Diagonalize and apply Lemma~\ref{compact} with fixed original shape $1/2$, without grouping. Every subsequential limiting extremizer has the parameters identified by Theorem~\ref{moments}. For the centered minimum the two limiting active scales are $1,-1$, and for the unrestricted minimum there is one active scale up to sign. Their limiting noncentralities are zero, and their variances exhaust the total limiting variance. Thus the linear parts and all discarded quadratic coordinates vanish in $L^2$. The means also converge along the subsequence, so the approximating extremizers in the selected eigenframes give the asserted distances. A countersequence with distance bounded below would contradict this conclusion.
+\end{proof}
+
+\subsection{The centered minimum}
+
+Let $r$ be the distance to products $XY$ of orthogonal unit Gaussian linear forms. Negating one factor allows both signs. Write $D_-(P)=\E|P|-2/\pi$ under centering.
+
+\begin{theorem}\label{lower-stability}
+For $\E P=0$ there are absolute positive constants $c,C$ such that
+\begin{equation}\label{lower-orders}
+ c r^4\le D_-(P)\le C r^2\log(e/r).
+\end{equation}
+The optimal asymptotic coefficients, allowing all dimensions, are
+\[
+ \lim_{\eps\downarrow0}\inf_{0<r\le\eps}\frac{D_-(P)}{r^4}=\frac1{6\pi},
+ \qquad
+ \lim_{\eps\downarrow0}\sup_{0<r\le\eps}
+        \frac{D_-(P)}{r^2\log(1/r)}=\frac1\pi .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\mu_+,\mu_-$ be the upper and lower spectral edges of the quadratic operator $M$. Then
+\[
+ r^2=2-2(\mu_+-\mu_-).
+\]
+Indeed every product is a difference $(g_1^2-g_2^2)/2$ in an orthonormal frame. Its inner product with $P$ is the corresponding difference of Rayleigh quotients. When $r$ is small, the two edges are attained with opposite signs, since
+\[
+ 1\ge 2(\mu_+^2+\mu_-^2)=(\mu_+-\mu_-)^2+(\mu_++\mu_-)^2 .
+\]
+Thus $\mu_\pm\to\pm1/2$, and the variance outside these two quadratic terms tends to zero.
+
+Put $w=\mu_+-\mu_-$ and $q=(\mu_++\mu_-)/w$. In the extreme eigenframe let
+\[
+ X=\sqrt{\tfrac{1+q}{2}}g_1+\sqrt{\tfrac{1-q}{2}}g_2,\qquad
+ Y=\sqrt{\tfrac{1+q}{2}}g_1-\sqrt{\tfrac{1-q}{2}}g_2 .
+\]
+Then $X,Y$ are standard normals of correlation $q$. Express the linear part of $P/w$ in this plane as $\eta X+\xi Y$ and let $R$ be the independent centered remainder. Write
+\[
+ V=(X+\xi)(Y+\eta),\quad m=q+\xi\eta,\quad
+ \tau^2=m^2+\E R^2,\qquad s=\xi^2+\eta^2 .
+\]
+A variance calculation gives
+\[
+ P=\frac{V-m+R}{\sqrt D},\qquad D=w^{-2}=1+s-\xi^2\eta^2+\tau^2 .
+\]
+All of $q,\xi,\eta,\tau$ tend to zero with $r$, and $r^2=2-2/\sqrt D\sim s+\tau^2$.
+
+We will show the uniform expansion
+\begin{align}
+ D_-(P)
+ &=\ga^2\left(\frac{\xi^4+\eta^4}{12}+\frac{\xi^2\eta^2}{2}\right)
+   +\frac{\tau^2}{\pi}\log\frac1\tau \label{lower-expansion}\\
+ &\qquad+o\left(s^2+\tau^2\log\frac1\tau\right),\notag
+\end{align}
+using zero for the logarithmic term at $\tau=0$.
+
+\paragraph{The product density.}
+Let $p$ be the joint density of $X+\xi,Y+\eta$. For $|q|,|\xi|,|\eta|\le1/2$ the Gaussian density has uniformly bounded first derivatives and satisfies $p(u,v)\le C e^{-c(u^2+v^2)}$. For $0<|x|\le1/2$ the density of $V$ is
+\[
+ f(x)=\int_{\R}p(u,x/u)\frac{du}{|u|}
+     =2p(0,0)\log(1/|x|)+O(1).
+\]
+On $|x|\le|u|\le1$ the error from replacing the density by $p(0,0)$ is bounded by $C(|u|+|x/u|)$, with bounded integral against $du/|u|$. The two complementary regions have uniformly bounded integrals by the Gaussian bound, using $v=x/u$ in the inner region.
+
+For $K(t)=\E[|V+t|-|V|-t\sgn V]$, integration of $2f(-t)$ twice gives
+\[
+ K(t)=2p(0,0)t^2\log^+(1/|t|)+O(t^2).
+\]
+This holds globally since $0\le K(t)\le2|t|$. The variable $W=R-m$ is independent of $V$, with $\E W^2=\tau^2$ and $\E W^4\le C\tau^4$. The latter follows by the fourth cumulant bound in the proof of Theorem~\ref{upper-stability} for the centered remainder, or by summing the fourth moments in a diagonal frame. With $H=W/\tau$ for $0<\tau<1$ we have
+\[
+ \left|\E[W^2\log^+(1/|W|)]-\tau^2\log(1/\tau)\right|
+ \le \tau^2\E[H^2|\log|H||]=O(\tau^2).
+\]
+The expectation is bounded by the fourth moment and boundedness of $x^2|\log|x||$ on $[-1,1]$. Thus
+\begin{align*}
+ \E|V-m+R|
+ &=\E|V|-m\E\sgn V
+       +2p(0,0)\tau^2\log(1/\tau)+O(\tau^2),
+\end{align*}
+where $2p(0,0)\to1/\pi$.
+
+\paragraph{The smooth terms.}
+Write $B(q)=\E|V|$ with shifts fixed and correlation varying. The bivariate normal density satisfies $\partial_q p=\partial_u\partial_v p$ by direct differentiation. Integrating by parts on the four quadrants gives
+\[
+ B'(q)=\E\sgn V,\qquad B''(q)=4p(0,0).
+\]
+At zero correlation $B(0)=h(\xi)h(\eta)$ and $B'(0)=h'(\xi)h'(\eta)$, where $h(x)=\E|g+x|$ for one standard normal $g$. Since $h''(x)=\ga e^{-x^2/2}$ we have $h(x)=\ga(1+x^2/2-x^4/24+O(x^6))$. Also $B''(q)=\ga^2(1+O(s+q^2))$ by the explicit density. Using $|q|\le\tau+s/2$, we obtain
+\begin{align*}
+ \frac{B(q)}{\ga^2}
+ &=1+\tfrac12s-\tfrac1{24}(\xi^4+\eta^4)+\tfrac14\xi^2\eta^2
+      +q\xi\eta+\tfrac12q^2+o(s^2+\tau^2),\\
+ \frac{m B'(q)}{\ga^2}&=m^2+o(s^2+\tau^2),\\
+ \sqrt D&=1+\tfrac12s-\tfrac18(\xi^4+\eta^4)
+         -\tfrac34\xi^2\eta^2+\tfrac12\tau^2+o(s^2+\tau^2).
+\end{align*}
+Substitute $q\xi\eta+q^2/2=(m^2-\xi^2\eta^2)/2$ and use $m^2\le\tau^2$. Combining the last two paragraphs proves \eqref{lower-expansion}.
+
+The polynomial contribution equals $\ga^2(s^2/12+\xi^2\eta^2/3)$. If $D_-/r^4$ remains bounded, then $\tau^2\log(1/\tau)=O(r^4)$ and $s\sim r^2$, giving the lower constant $\ga^2/12=1/(6\pi)$. It is approached by $X(Y+t)/\sqrt{1+t^2}$ for independent normals. In the other direction $\tau\le(1+o(1))r$, and $x^2\log(1/x)$ increases near zero. This gives the upper asymptotic constant $1/\pi$, approached by $(XY+tZ)/\sqrt{1+t^2}$ with $Z$ independent. Finally Lemma~\ref{stability-compact} gives a positive lower deficit away from $r=0$, and $r\le\sqrt2$. This proves \eqref{lower-orders}.
+\end{proof}
+
+\subsection{The unrestricted minimum}
+
+Set $a=1/2$, $t=t_a$, $b=a-t$ and $V=a+b^2$. Let $r$ now denote the $L^2$ distance from the set of signed normalized extremizers $\pm(X^2/2-t)/\sqrt V$, and put $D_0(P)=\E|P|-m(a)$.
+
+\begin{theorem}\label{free-stability}
+Uniformly over dimensions, $c r^4\le D_0(P)\le C r^2$ for absolute positive constants $c,C$. The sharp asymptotic coefficients are
+\begin{align*}
+ \lim_{\eps\downarrow0}\inf_{0<r\le\eps}\frac{D_0(P)}{r^4}
+ &=\frac{m(a)V(1+b)}{8a(a+1)},\\
+ \lim_{\eps\downarrow0}\sup_{0<r\le\eps}\frac{D_0(P)}{r^2}
+ &=\frac{m(a)b(1+b)}{2t}.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+For $r$ small take the overall sign to give positive mean. Choose a top unit eigenvector of the quadratic operator and let $X$ be its linear Gaussian coordinate. After positive rescaling the polynomial takes the form
+\[
+ X^2/2+\ell X-t-\Delta+R,\qquad
+ \E R=0,\quad \rho^2=\E R^2,\qquad c=\ell^2/2,
+\]
+where $R$ is independent of $X$. The quantities $\Delta,\ell,\rho$ tend to zero with $r$. Indeed $L^2$ closeness to a normalized shifted square bounds the Hilbert--Schmidt difference of the quadratic operators by the same order and controls the linear terms and the means. The mean determines the optimizing sign near this orbit since $b>0$, and the Rayleigh principle gives the optimizing direction. Consequently
+\begin{align}
+ r^2
+ &=2-\frac{2(a+b(b-\Delta))}
+          {\sqrt{V(a+(b-\Delta)^2+2c+\rho^2)}}\notag\\
+ &\sim \frac{a\Delta^2}{V^2}+\frac{2c+\rho^2}{V}. \label{free-r}
+\end{align}
+
+We give the expansion in gamma coordinates, valid for any fixed $a>0$. Set
+\[
+ M(u,c)=\E|U_{a,c}-u-c|,\qquad W(u,c)=a+(a-u)^2+2c,\qquad
+ d=\frac{M(t,0)}{2V}=\frac{t f_a(t)}a.
+\]
+The last identity follows from \eqref{tdef}. Completion of the square gives the indicated gamma form at $u=t+\Delta$. We have $M_c=2f_{a+1,c}(u+c)$ by the shift calculation in Lemma~\ref{moment-eq}, and $M_u(t,0)=-2bd$. Thus $M/\sqrt W$ is stationary at $(t,0)$. The density recurrences give
+\[
+ \frac{\nabla^2M(t,0)}{2d}=
+ \begin{pmatrix}
+  a/t&a/t-1\\ a/t-1&t/(a+1)+a/t-2
+ \end{pmatrix}.
+\]
+These derivatives extend continuously to $c=0$ from the right since $t>0$. For the matrix $H=\sqrt V\,\nabla^2(M/\sqrt W)(t,0)/(2d)$ it follows that
+\[
+ H_{11}=\frac{ab(1+b)}{tV},\qquad H_{12}=\frac ba H_{11},\qquad
+ H_{22}-\frac{H_{12}^2}{H_{11}}=\frac{1+b}{a(a+1)}.
+\]
+
+Adding $R$ increases the numerator by $(f_a(t)+o(1))\rho^2$. On $|R|\le t/4$ Taylor expansion in the threshold has uniformly bounded third derivative, and the tail contribution to the quadratic remainder is $O(\rho^4)$ by the Lipschitz property and $\E R^4\le C\rho^4$. The linear contribution vanishes by centering. The denominator becomes $\sqrt{W+\rho^2}$. Since $f_a(t)/d=a/t$, we conclude
+\begin{align}
+ D_0(P)
+ &=\frac{m(a)}{2V}\left[
+ \frac{ab(1+b)}{tV}\left(\Delta+\frac{bc}a\right)^2
+ +\frac{1+b}{a(a+1)}c^2+\frac bt\rho^2\right]\label{free-expansion}\\
+ &\qquad+o(\Delta^2+c^2+\rho^2).\notag
+\end{align}
+If $D_0(P)/r^4$ stays bounded, positivity of this quadratic form implies $\Delta,c,\rho=O(r^2)$. Hence $2c\sim Vr^2$ by \eqref{free-r}. The smallest limiting ratio is attained along $\Delta=-bc/a$, $R=0$. For the upper ratio the terms $c^2$ and $c\Delta$ are $o(r^2)$, and the larger coefficient in \eqref{free-expansion} relative to \eqref{free-r} occurs at a pure threshold change. Set $\ell=0$ and $R=0$ to attain it in the limit. The global bounds follow from Lemma~\ref{stability-compact} away from the orbit.
+\end{proof}
+
+\section*{Acknowledgment}
+
+I asked that the research begin with explicit questions of mathematical interest, check the strongest available results early and test new arguments beyond the original setting. In particular I encouraged applying methods found in one problem to other problems where they might settle a larger range. Astra, an AI assistant from OpenAI, developed the level-set variation starting from a quadratic harmonic in the companion paper, identified the gamma and Gaussian problems, derived the proofs and drafted the manuscript. In separate readings Astra checked the variational identities and the prior work, and developed the refinements on heterogeneous shapes, the phase transitions, equal-mean comparisons and stability.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AAL}
+J. Arbas, H. Ashtiani and C. Liaw, Polynomial time and private learning of unbounded Gaussian mixture models, \href{https://proceedings.mlr.press/v202/arbas23a.html}{\emph{Proc. Mach. Learn. Res.} 202 (2023), 1018--1040}. \arxiv{2303.04288v2}.
+
+\bibitem{BP}
+L. Barabesi and L. Pratelli, An inequality for the total variation distance between high-dimensional centered Gaussian laws, \href{https://doi.org/10.1016/j.spl.2024.110148}{\emph{Statist. Probab. Lett.} 211 (2024), 110148}.
+
+\bibitem{DMR}
+L. Devroye, A. Mehrabian and T. Reddad, The total variation distance between high-dimensional Gaussians with the same mean, \arxiv{1810.08693v7} (2023).
+
+\bibitem{Erik}
+L. Eriksson, Sharp $L^p$--$L^2$ Khintchine inequalities for degree-2 Gaussian chaos and centered gamma sums across Dyson's three-fold way, preprint (11 December 2026), \href{https://airr.science/papers/ARR-2026-3YM4JP3EP89N6A78/versions/v1/}{AIRR ARR-2026-3YM4JP3EP89N6A78, v1}.
+
+\bibitem{Gal}
+A. Galatan, Sharp moment comparisons for Gaussian chaoses, \arxiv{2612.29892v1} (2026).
+
+\bibitem{JG}
+J. Jung and C. Gao, Sharp inequalities between total variation and Hellinger distances for Gaussian mixtures, \href{https://proceedings.mlr.press/v306/jung26b.html}{\emph{Proc. Mach. Learn. Res.} 306 (2026), 54901--54927}. \arxiv{2602.03202v3}.
+
+\bibitem{Kao}
+M.-C. Kao, Hellinger distance is at most total variation when the log-likelihood ratio has a log-concave density (MathOverflow 184460), \href{https://github.com/koolkao/mo184460-hellinger-tv/blob/a8512a932eed771c5f2ae27f9816f08b12ca1f79/NOTE.md}{research note} (27 November 2026).
+
+\bibitem{Kont}
+A. Kontorovich, A homogenization principle for total variation, \arxiv{2604.03882v1} (2026).
+
+\bibitem{MRTT}
+J.~Melbourne, M.~Roysdon, C.~Tang and T.~Tkocz, From simplex slicing to sharp reverse H\"older inequalities, \href{https://doi.org/10.1112/jlms.70461}{\emph{J. Lond. Math. Soc.} 113 (2026), no.~3, e70461}. \arxiv{2505.00944v2}.
+
+\bibitem{Petty}
+Z. Nie, Sharp stability for affine quermassintegrals of Borel sets and the affine BV inequality, companion preprint (2026).
+
+\bibitem{Pre}
+A. Pr\'ekopa, On logarithmic concave measures and functions, \href{https://acta.bibl.u-szeged.hu/14411/}{\emph{Acta Sci. Math. (Szeged)} 34 (1973), 335--343}.
+\end{thebibliography}
+\end{document}
